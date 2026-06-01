@@ -1,0 +1,21 @@
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth0:
+      match:
+        macaddress: "2c:cf:67:de:47:e3"
+      addresses: [10.101.129.16/24]
+      routes:
+        - to: default
+          via: 10.101.129.1
+      nameservers:
+        addresses: [8.8.8.8]
+      optional: true
+  wifis:
+    wlan0:
+      dhcp4: false
+      optional: true
+      access-points:
+        "batman-2g":
+          password: "12345678"

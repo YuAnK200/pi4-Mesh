@@ -1,0 +1,35 @@
+# MT7916 PCIe WiFi — 統一命名 PCIe 介面
+# 規則：偶數 MAC → wlan3，奇數 MAC → wlan2
+# (MT7916 提供兩個實體無線介面，各自有獨立 MAC) 
+
+# drone-150: MT7916 (00:0a:52:0d:ca:5e, 00:0a:52:0d:ca:5f)
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:ca:5e", NAME="wlan3"
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:ca:5f", NAME="wlan2"
+
+# drone-151: MT7916 (00:0a:52:0d:cc:3e, 00:0a:52:0d:cc:3f)
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:cc:3e", NAME="wlan3"
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:cc:3f", NAME="wlan2"
+
+# drone-152: MT7916 (00:0a:52:0d:cc:36, 00:0a:52:0d:cc:37)
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:cc:36", NAME="wlan3"
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:cc:37", NAME="wlan2"
+
+# drone-153: MT7916 (00:0a:52:0d:cc:24, 00:0a:52:0d:cc:25)
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:cc:24", NAME="wlan3"
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:cc:25", NAME="wlan2"
+
+# drone-154: MT7916 (00:0a:52:0d:ca:66, 00:0a:52:0d:ca:67)
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:ca:66", NAME="wlan3"
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:ca:67", NAME="wlan2"
+
+# drone-155: MT7916 (00:0a:52:0d:ca:6c, 00:0a:52:0d:ca:6d)
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:ca:6c", NAME="wlan3"
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:ca:6d", NAME="wlan2"
+
+# drone-156: MT7916 (00:0a:52:0d:cc:40, 00:0a:52:0d:cc:41)
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:cc:40", NAME="wlan3"
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:cc:41", NAME="wlan2"
+
+# drone-157: MT7916 (00:0a:52:0d:ca:6a, 00:0a:52:0d:ca:6b)
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:ca:6a", NAME="wlan3"
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="00:0a:52:0d:ca:6b", NAME="wlan2"

@@ -1,0 +1,13 @@
+[Unit]
+Description=batman-adv mesh health watchdog
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/sdr/mesh_watchdog.sh
+Environment=IFACE=wlan0
+Environment=BAT_IFACE=bat0
+# BAT_IP_FALLBACK is used only when bat0 is already down and IP cannot be read
+# Set this to the drone's static mesh IP (e.g. 10.0.0.10)
+Environment=BAT_IP_FALLBACK=10.0.0.10
+TimeoutStartSec=60

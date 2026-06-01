@@ -1,0 +1,191 @@
+<div class="tactical-dashboard">
+
+  <!-- ═══ MISSION STATUS BAR ═══ -->
+  <header class="mission-bar">
+    <div class="mission-stats">
+      <div class="mstat health" [class]="getHealthClass()">
+        <span class="mstat-label">FLEET HEALTH</span>
+        <span class="mstat-value">{{ fleetHealth }}%</span>
+      </div>
+      <div class="mstat-divider"></div>
+      <div class="mstat">
+        <span class="mstat-label">NODES</span>
+        <span class="mstat-value">{{ fleet.drone_count }}</span>
+      </div>
+      <div class="mstat success">
+        <span class="mstat-label">ONLINE</span>
+        <span class="mstat-value">{{ onlineCount }}</span>
+      </div>
+      <div class="mstat warning" [class.active]="degradedCount + criticalCount > 0">
+        <span class="mstat-label">DEGRADED</span>
+        <span class="mstat-value">{{ degradedCount + criticalCount }}</span>
+      </div>
+      <div class="mstat danger" [class.active]="offlineCount > 0">
+        <span class="mstat-label">OFFLINE</span>
+        <span class="mstat-value">{{ offlineCount }}</span>
+      </div>
+      <div class="mstat warning" [class.active]="alarmCount > 0">
+        <span class="mstat-label">ALERTS</span>
+        <span class="mstat-value">{{ alarmCount }}</span>
+      </div>
+    </div>
+
+    <div class="mission-clock">
+      <span class="clock-label">UPTIME</span>
+      <span class="clock-value">{{ missionTime }}</span>
+    </div>
+  </header>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <div class="main-content" [ngClass]="{ 'layout-bottom': panelPosition === 'bottom' }">
+
+    <!-- LEFT: Node Matrix Panel -->
+    <aside class="matrix-panel" [ngClass]="{ 'collapsed': isCollapsed }">
+      <div class="aside-header">
+        <span class="aside-title">FILTER</span>
+        <button class="filter-btn aside-btn" (click)="toggleCollapse()">
+          {{ isCollapsed ? '➔' : '-' }}
+        </button>
+      </div>
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <button class="filter-btn"
+                [class.active]="activeFilter === 'all'"
+                (click)="setFilter('all')">
+          ALL <span class="filter-count">{{ getFilterCount('all') }}</span>
+        </button>
+        <button class="filter-btn f-online"
+                [class.active]="activeFilter === 'online'"
+                (click)="setFilter('online')">
+          ONLINE <span class="filter-count">{{ getFilterCount('online') }}</span>
+        </button>
+        <button class="filter-btn f-degraded"
+                [class.active]="activeFilter === 'degraded'"
+                (click)="setFilter('degraded')">
+          DEGRADED <span class="filter-count">{{ getFilterCount('degraded') }}</span>
+        </button>
+        <button class="filter-btn f-offline"
+                [class.active]="activeFilter === 'offline'"
+                (click)="setFilter('offline')">
+          OFFLINE <span class="filter-count">{{ getFilterCount('offline') }}</span>
+        </button>
+        <button class="filter-btn f-alarms"
+                [class.active]="activeFilter === 'alarms'"
+                (click)="setFilter('alarms')">
+          ALARMS <span class="filter-count">{{ getFilterCount('alarms') }}</span>
+        </button>
+      </div>
+
+      <!-- Status Matrix -->
+      @if (drones.length === 0) {
+        <div class="matrix-empty">
+          <span class="empty-icon">◇</span>
+          <p>Awaiting nodes...</p>
+        </div>
+      } @else {
+        <div class="status-matrix">
+          @for (drone of drones; track drone.drone_ip) {
+            <div class="matrix-cell status-{{ getDroneStatus(drone) }}"
+                 [class.dimmed]="!isVisible(drone)"
+                 [class.selected]="selectedIp === drone.drone_ip"
+                 (click)="selectDrone(drone)"
+                 [title]="drone.drone_ip + ' · ' + getDroneStatus(drone).toUpperCase()">
+              <span class="cell-octet">{{ drone.drone_ip.split('.').pop() }}</span>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Attention Required -->
+      @if (attentionDrones.length > 0) {
+        <div class="attention-section">
+          <div class="attention-header">
+            <span>⚠ ATTENTION REQUIRED</span>
+            <span class="attention-badge">{{ attentionDrones.length }}</span>
+          </div>
+          <div class="attention-list">
+            @for (drone of attentionDrones; track drone.drone_ip) {
+              <div class="attention-row status-{{ getDroneStatus(drone) }}"
+                   (click)="selectDrone(drone)">
+                <span class="att-dot"></span>
+                <span class="att-ip">{{ drone.drone_ip }}</span>
+                <span class="att-meta">
+                  {{ getAvgRssi(drone) !== null ? (getAvgRssi(drone) + ' dBm') : '—' }}
+                </span>
+                <span class="att-badge">{{ getDroneStatus(drone).toUpperCase() }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </aside>
+
+    <!-- CENTER: Topology Deck Map -->
+    <main class="topo-panel">
+      <app-topology-deck></app-topology-deck>
+    </main>
+
+    <!-- RIGHT: Event Feed -->
+    <aside class="feed-panel">
+      <div class="aside-header">
+        <span class="aside-title">EVENT FEED</span>
+        <span class="feed-badge">{{ eventFeed.length }}</span>
+        <button class="filter-btn aside-btn" (click)="togglePosition()">
+          @if(panelPosition === 'bottom') {
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <!-- 外框 -->
+              <rect x="2" y="2" width="12" height="12" rx="1" />
+              <!-- 右側面板分割線（填滿右側表示置右） -->
+              <path d="M10 2V14" />
+              <rect x="10" y="2" width="4" height="12" fill="currentColor" opacity="0.3" />
+            </svg>}
+          @else {
+            <svg  width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="12" height="12" rx="1" />
+              <path d="M2 10H14" />
+              <rect x="2" y="10" width="12" height="4" fill="currentColor" opacity="0.3" />
+            </svg>}
+        </button>
+      </div>
+      <div class="feed-body">
+        @if (eventFeed.length === 0) {
+          <div class="feed-empty">Monitoring — no events yet</div>
+        }
+        @for (event of eventFeed; track event.id) {
+          <div class="feed-event sev-{{ event.severity }}">
+            <span class="event-bar"></span>
+            <div class="event-content">
+              <span class="event-time">{{ event.time }}</span>
+              <span class="event-msg">{{ event.message }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    </aside>
+
+  </div><!-- /main-content -->
+
+  <!-- ═══ METRICS STRIP ═══ -->
+  <footer class="metrics-strip">
+    <div class="metric-item">
+      <span class="metric-label">AVG RSSI</span>
+      <span class="metric-value">{{ avgRssi }}</span>
+    </div>
+    <div class="metric-sep"></div>
+    <div class="metric-item">
+      <span class="metric-label">MESH LINKS</span>
+      <span class="metric-value">{{ totalLinks }}</span>
+    </div>
+    <div class="metric-sep"></div>
+    <div class="metric-item">
+      <span class="metric-label">BEST TQ</span>
+      <span class="metric-value">{{ bestTq > 0 ? bestTq : '—' }}</span>
+    </div>
+    <div class="metric-sep"></div>
+    <div class="metric-item">
+      <span class="metric-label">MISSION TIME</span>
+      <span class="metric-value mono">{{ missionTime }}</span>
+    </div>
+  </footer>
+
+</div>

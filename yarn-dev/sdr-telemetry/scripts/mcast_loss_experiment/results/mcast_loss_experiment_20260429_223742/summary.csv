@@ -1,0 +1,8 @@
+experiment,node,loss_pct,transfer_mb,bandwidth_kbps,jitter_ms,total_packets,lost_packets
+var9_rts_cts,drone-11,ERROR,ERROR,ERROR,ERROR,ERROR,ERROR
+var9_rts_cts,drone-150,ERROR,ERROR,ERROR,ERROR,ERROR,ERROR
+var9_rts_cts,drone-153,28,5.16,1.43,3.374,15003,4188
+var9_rts_cts,drone-154,25,5.35,1.48,3.476,15003,3790
+var9_rts_cts,drone-155,31,4.94,1.37,3.347,15003,4639
+var9_rts_cts,drone-156,32,4.85,1.35,3.297,15003,4826
+var9_rts_cts,drone-157,75,1.77,.491,3.912,15003,11289

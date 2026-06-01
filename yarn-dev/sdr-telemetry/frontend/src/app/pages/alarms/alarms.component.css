@@ -1,0 +1,164 @@
+.alarms-page {
+  padding: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.header-stats {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+}
+
+.stat-pill.danger .stat-value { color: var(--danger); }
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 40vh;
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  color: var(--success);
+  margin-bottom: 0.5rem;
+}
+
+.alarm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.alarm-item.ack { opacity: 0.5; }
+.alarm-item.critical { border-left: 3px solid var(--danger); }
+.alarm-item.warning { border-left: 3px solid var(--warning); }
+.alarm-item.info { border-left: 3px solid var(--accent); }
+
+.alarm-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+}
+
+.alarm-item.critical .alarm-icon { color: var(--danger); }
+.alarm-item.warning .alarm-icon { color: var(--warning); }
+.alarm-item.info .alarm-icon { color: var(--accent); }
+
+.alarm-body { flex: 1; }
+
+.alarm-header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.alarm-source {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.alarm-severity-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.alarm-item.critical .alarm-severity-badge {
+  background: var(--danger-muted);
+  color: var(--danger);
+}
+
+.alarm-item.warning .alarm-severity-badge {
+  background: var(--warning-muted);
+  color: var(--warning);
+}
+
+.alarm-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.alarm-message {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.ack-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.ack-btn:hover:not(:disabled) {
+  background: var(--success-muted);
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.ack-btn:disabled {
+  color: var(--success);
+  cursor: default;
+}

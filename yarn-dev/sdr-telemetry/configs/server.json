@@ -1,0 +1,19 @@
+{
+  "kcp": {
+    "mtu": 1200,
+    "nodelay": 1,
+    "interval_ms": 10,
+    "resend": 2,
+    "nc": 1,
+    "sndwnd": 128,
+    "rcvwnd": 128
+  },
+  "server": {
+    "bind_port": 12345,
+    "bind_ip": "0.0.0.0"
+  },
+  "zmq": {
+    "pull_endpoint": "tcp://0.0.0.0:5555",
+    "pub_endpoint": "tcp://0.0.0.0:5556"
+  }
+}

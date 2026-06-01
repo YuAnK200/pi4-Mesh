@@ -1,0 +1,85 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.11
+RTT Calculations:
+============================================================
+Sample 1: RR at 0.075s, SR at 0.000s, DLSR=0.073s
+  RTT = (0.075 - 0.000) - 0.073 = 1.75ms
+Sample 2: RR at 4.565s, SR at 0.000s, DLSR=4.561s
+  RTT = (4.565 - 0.000) - 4.561 = 4.72ms
+Sample 3: RR at 10.215s, SR at 6.093s, DLSR=4.120s
+  RTT = (10.215 - 6.093) - 4.120 = 2.00ms
+Sample 4: RR at 14.062s, SR at 10.792s, DLSR=3.264s
+  RTT = (14.062 - 10.792) - 3.264 = 5.96ms
+Sample 5: RR at 17.169s, SR at 16.446s, DLSR=0.722s
+  RTT = (17.169 - 16.446) - 0.722 = 1.27ms
+Sample 6: RR at 19.617s, SR at 16.446s, DLSR=3.170s
+  RTT = (19.617 - 16.446) - 3.170 = 1.22ms
+Sample 7: RR at 24.220s, SR at 21.678s, DLSR=2.541s
+  RTT = (24.220 - 21.678) - 2.541 = 1.63ms
+Sample 8: RR at 29.477s, SR at 28.882s, DLSR=0.593s
+  RTT = (29.477 - 28.882) - 0.593 = 1.81ms
+Sample 9: RR at 35.589s, SR at 34.423s, DLSR=1.165s
+  RTT = (35.589 - 34.423) - 1.165 = 1.54ms
+Sample 10: RR at 41.020s, SR at 40.522s, DLSR=0.493s
+  RTT = (41.020 - 40.522) - 0.493 = 4.84ms
+Sample 11: RR at 46.166s, SR at 40.522s, DLSR=5.639s
+  RTT = (46.166 - 40.522) - 5.639 = 4.80ms
+Sample 12: RR at 50.881s, SR at 46.209s, DLSR=4.670s
+  RTT = (50.881 - 46.209) - 4.670 = 1.50ms
+Sample 13: RR at 53.774s, SR at 51.325s, DLSR=2.447s
+  RTT = (53.774 - 51.325) - 2.447 = 2.14ms
+Sample 14: RR at 59.424s, SR at 56.627s, DLSR=2.790s
+  RTT = (59.424 - 56.627) - 2.790 = 8.05ms
+Sample 15: RR at 64.033s, SR at 61.796s, DLSR=2.233s
+  RTT = (64.033 - 61.796) - 2.233 = 3.42ms
+Sample 16: RR at 70.011s, SR at 66.811s, DLSR=3.198s
+  RTT = (70.011 - 66.811) - 3.198 = 1.35ms
+Sample 17: RR at 75.731s, SR at 72.024s, DLSR=3.700s
+  RTT = (75.731 - 72.024) - 3.700 = 7.94ms
+Sample 18: RR at 81.396s, SR at 76.908s, DLSR=4.483s
+  RTT = (81.396 - 76.908) - 4.483 = 5.24ms
+Sample 19: RR at 86.780s, SR at 82.904s, DLSR=3.874s
+  RTT = (86.780 - 82.904) - 3.874 = 1.40ms
+Sample 20: RR at 91.817s, SR at 90.352s, DLSR=1.464s
+  RTT = (91.817 - 90.352) - 1.464 = 1.36ms
+Sample 21: RR at 96.721s, SR at 96.221s, DLSR=0.499s
+  RTT = (96.721 - 96.221) - 0.499 = 1.29ms
+Sample 22: RR at 100.171s, SR at 96.221s, DLSR=3.948s
+  RTT = (100.171 - 96.221) - 3.948 = 1.61ms
+Sample 23: RR at 103.696s, SR at 102.201s, DLSR=1.493s
+  RTT = (103.696 - 102.201) - 1.493 = 1.66ms
+Sample 24: RR at 109.634s, SR at 106.021s, DLSR=3.609s
+  RTT = (109.634 - 106.021) - 3.609 = 4.12ms
+Sample 25: RR at 115.665s, SR at 111.102s, DLSR=4.561s
+  RTT = (115.665 - 111.102) - 4.561 = 1.92ms
+Sample 26: RR at 118.237s, SR at 115.720s, DLSR=2.515s
+  RTT = (118.237 - 115.720) - 2.515 = 1.35ms
+Sample 27: RR at 121.889s, SR at 120.506s, DLSR=1.381s
+  RTT = (121.889 - 120.506) - 1.381 = 1.34ms
+Sample 28: RR at 125.104s, SR at 120.506s, DLSR=4.597s
+  RTT = (125.104 - 120.506) - 4.597 = 1.36ms
+Sample 29: RR at 130.584s, SR at 130.301s, DLSR=0.282s
+  RTT = (130.584 - 130.301) - 0.282 = 1.36ms
+Sample 30: RR at 134.072s, SR at 130.301s, DLSR=3.770s
+  RTT = (134.072 - 130.301) - 3.770 = 1.37ms
+Sample 31: RR at 138.973s, SR at 134.851s, DLSR=4.120s
+  RTT = (138.973 - 134.851) - 4.120 = 1.29ms
+Sample 32: RR at 143.579s, SR at 140.231s, DLSR=3.345s
+  RTT = (143.579 - 140.231) - 3.345 = 2.88ms
+Sample 33: RR at 149.668s, SR at 144.740s, DLSR=4.927s
+  RTT = (149.668 - 144.740) - 4.927 = 1.44ms
+Sample 34: RR at 155.651s, SR at 150.084s, DLSR=5.566s
+  RTT = (155.651 - 150.084) - 5.566 = 1.30ms
+Sample 35: RR at 161.439s, SR at 160.912s, DLSR=0.526s
+  RTT = (161.439 - 160.912) - 0.526 = 1.31ms
+Sample 36: RR at 165.899s, SR at 160.912s, DLSR=4.982s
+  RTT = (165.899 - 160.912) - 4.982 = 4.88ms
+Sample 37: RR at 169.313s, SR at 166.838s, DLSR=2.473s
+  RTT = (169.313 - 166.838) - 2.473 = 1.57ms
+Sample 38: RR at 174.773s, SR at 172.859s, DLSR=1.907s
+  RTT = (174.773 - 172.859) - 1.907 = 7.07ms
+============================================================
+Average RTT: 2.71ms
+Min RTT: 1.22ms
+Max RTT: 8.05ms
+Sample count: 38
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/video_streaming_720p_20260321_155830/mesh_15_11/video_rtt_r10.csv

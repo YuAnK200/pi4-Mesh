@@ -1,0 +1,85 @@
+<div class="perf-page">
+  <div class="page-header">
+    <h1>Performance</h1>
+    <div class="header-actions">
+      <span class="stat-pill">{{ droneCount }} drones</span>
+    </div>
+  </div>
+
+  <!-- Fleet summary cards -->
+  <div class="summary-row">
+    <div class="summary-card">
+      <div class="summary-label">Total TX</div>
+      <div class="summary-value tx">{{ formatRate(totalTx) }}</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Total RX</div>
+      <div class="summary-value rx">{{ formatRate(totalRx) }}</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Total TX Packets</div>
+      <div class="summary-value">{{ formatPps(totalTxPps) }}</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Total RX Packets</div>
+      <div class="summary-value">{{ formatPps(totalRxPps) }}</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Total Drops</div>
+      <div class="summary-value" [class.danger]="totalDrops > 0">{{ totalDrops.toFixed(1) }}/s</div>
+    </div>
+  </div>
+
+  <!-- Traffic chart -->
+  <div class="chart-section">
+    <div class="section-header">
+      <h2>Traffic Chart (bits/s)</h2>
+    </div>
+    <div class="chart-container" #chartContainer>
+      <svg #chartSvg></svg>
+    </div>
+  </div>
+
+  <!-- Per-drone table -->
+  <div class="table-section">
+    <div class="section-header">
+      <h2>Per-Drone Traffic <span class="info-title" title="Click a row to view its individual traffic; click it again to show the total">ⓘ</span></h2>
+    </div>
+    <div class="table-container">
+      <table class="perf-table">
+        <thead>
+          <tr>
+            <th>Drone</th>
+            <th>TX Rate</th>
+            <th>RX Rate</th>
+            <th>TX pps</th>
+            <th>RX pps</th>
+            <th>TX Drops</th>
+            <th>RX Drops</th>
+            <th>Total TX</th>
+            <th>Total RX</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of tableRows; track row.ip) {
+            <tr (click)="onRowClick(row)" 
+                [class.selected]="selectedRow === row.ip">
+              <td class="drone-cell">
+                <span class="dot" [class.online]="row.online"></span>
+                {{ row.ip }}
+              </td>
+              <td class="mono tx">{{ formatRate(row.tx_bps) }}</td>
+              <td class="mono rx">{{ formatRate(row.rx_bps) }}</td>
+              <td class="mono">{{ formatPps(row.tx_pps) }}</td>
+              <td class="mono">{{ formatPps(row.rx_pps) }}</td>
+              <td class="mono" [class.danger]="row.tx_drop > 0">{{ row.tx_drop.toFixed(1) }}/s</td>
+              <td class="mono" [class.danger]="row.rx_drop > 0">{{ row.rx_drop.toFixed(1) }}/s</td>
+              <td class="mono">{{ formatBytes(row.total_tx) }}</td>
+              <td class="mono">{{ formatBytes(row.total_rx) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

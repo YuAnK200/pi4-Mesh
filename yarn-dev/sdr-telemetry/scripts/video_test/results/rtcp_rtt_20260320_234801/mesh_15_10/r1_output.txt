@@ -1,0 +1,21 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.10
+RTT Calculations:
+============================================================
+Sample 1: RR at 1.367s, SR at 0.000s, DLSR=1.353s
+  RTT = (1.367 - 0.000) - 1.353 = 14.03ms
+Sample 2: RR at 6.895s, SR at 5.699s, DLSR=1.186s
+  RTT = (6.895 - 5.699) - 1.186 = 9.54ms
+Sample 3: RR at 12.505s, SR at 11.631s, DLSR=0.856s
+  RTT = (12.505 - 11.631) - 0.856 = 18.05ms
+Sample 4: RR at 16.973s, SR at 11.631s, DLSR=5.327s
+  RTT = (16.973 - 11.631) - 5.327 = 15.11ms
+Sample 5: RR at 22.613s, SR at 20.664s, DLSR=1.941s
+  RTT = (22.613 - 20.664) - 1.941 = 7.17ms
+Sample 6: RR at 27.109s, SR at 23.691s, DLSR=3.396s
+  RTT = (27.109 - 23.691) - 3.396 = 21.93ms
+============================================================
+Average RTT: 14.30ms
+Min RTT: 7.17ms
+Max RTT: 21.93ms
+Sample count: 6
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/rtcp_rtt_20260320_234801/mesh_15_10/rtcp_rtt_r1.csv

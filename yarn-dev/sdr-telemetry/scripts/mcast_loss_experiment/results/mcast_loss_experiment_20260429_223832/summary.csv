@@ -1,0 +1,8 @@
+experiment,node,loss_pct,transfer_mb,bandwidth_kbps,jitter_ms,total_packets,lost_packets
+var10_retry_limit,drone-11,ERROR,ERROR,ERROR,ERROR,ERROR,ERROR
+var10_retry_limit,drone-150,ERROR,ERROR,ERROR,ERROR,ERROR,ERROR
+var10_retry_limit,drone-153,24,5.44,1.51,3.344,15003,3600
+var10_retry_limit,drone-154,22,5.56,1.54,3.466,15003,3338
+var10_retry_limit,drone-155,28,5.17,1.43,3.323,15003,4163
+var10_retry_limit,drone-156,29,5.10,1.41,3.286,15003,4316
+var10_retry_limit,drone-157,74,1.84,.506,5.175,15003,11154

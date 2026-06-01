@@ -1,0 +1,112 @@
+
+============================================================
+Analyzing: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/frame_loss_mesh_4hop
+Found 10 pcap files
+============================================================
+
+=== video_r1.pcap ===
+  First seq: 5013, Last seq: 59600
+  Total packets: 54588
+  Total expected: 54588
+  Lost packets: 0
+  Loss rate: 0.0000%
+  Avg frame interval: 3.28 ms
+  Max frame interval: 33.27 ms
+
+=== video_r10.pcap ===
+  First seq: 0, Last seq: 65535
+  Total packets: 54601
+  Total expected: 65536
+  Lost packets: 10935
+  Loss rate: 16.6855%
+  Avg frame interval: -0.00 ms
+  Max frame interval: 33.31 ms
+
+=== video_r2.pcap ===
+  First seq: 0, Last seq: 65535
+  Total packets: 54621
+  Total expected: 65536
+  Lost packets: 10915
+  Loss rate: 16.6550%
+  Avg frame interval: -0.00 ms
+  Max frame interval: 1049.83 ms
+
+=== video_r3.pcap ===
+  First seq: 8226, Last seq: 62861
+  Total packets: 54636
+  Total expected: 54636
+  Lost packets: 0
+  Loss rate: 0.0000%
+  Avg frame interval: 3.27 ms
+  Max frame interval: 33.22 ms
+
+=== video_r4.pcap ===
+  First seq: 0, Last seq: 65535
+  Total packets: 54625
+  Total expected: 65536
+  Lost packets: 10911
+  Loss rate: 16.6489%
+  Avg frame interval: -0.00 ms
+  Max frame interval: 33.31 ms
+
+=== video_r5.pcap ===
+  First seq: 0, Last seq: 65535
+  Total packets: 54627
+  Total expected: 65536
+  Lost packets: 10909
+  Loss rate: 16.6458%
+  Avg frame interval: -0.00 ms
+  Max frame interval: 33.30 ms
+
+=== video_r6.pcap ===
+  First seq: 3498, Last seq: 58130
+  Total packets: 54633
+  Total expected: 54633
+  Lost packets: 0
+  Loss rate: 0.0000%
+  Avg frame interval: 3.27 ms
+  Max frame interval: 33.31 ms
+
+=== video_r7.pcap ===
+  First seq: 9979, Last seq: 64587
+  Total packets: 54609
+  Total expected: 54609
+  Lost packets: 0
+  Loss rate: 0.0000%
+  Avg frame interval: 3.28 ms
+  Max frame interval: 33.32 ms
+
+=== video_r8.pcap ===
+  First seq: 0, Last seq: 65535
+  Total packets: 54644
+  Total expected: 65536
+  Lost packets: 10892
+  Loss rate: 16.6199%
+  Avg frame interval: -0.00 ms
+  Max frame interval: 33.26 ms
+
+=== video_r9.pcap ===
+  First seq: 0, Last seq: 65535
+  Total packets: 54626
+  Total expected: 65536
+  Lost packets: 10910
+  Loss rate: 16.6473%
+  Avg frame interval: -0.00 ms
+  Max frame interval: 33.39 ms
+
+=== Summary (no wrap) ===
+  Rounds without wrap: 10/10
+  Average loss rate: 9.9902%
+  Max loss rate: 16.6855%
+
+=== Per Round ===
+  Round 1: 0.0000%
+  Round 2: 16.6855%
+  Round 3: 16.6550%
+  Round 4: 0.0000%
+  Round 5: 16.6489%
+  Round 6: 16.6458%
+  Round 7: 0.0000%
+  Round 8: 0.0000%
+  Round 9: 16.6199%
+  Round 10: 16.6473%

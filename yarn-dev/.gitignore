@@ -1,0 +1,90 @@
+dl/
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Linker files
+*.ilk
+
+# Debugger Files
+*.pdb
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+*.so.*
+
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Build directories
+build/
+Build/
+build-*/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+install_manifest.txt
+compile_commands.json
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.swp
+
+# vcpkg
+vcpkg_installed/
+
+# debug information files
+*.dwo
+
+
+# test output and cache
+Testing/
+.cache/
+
+# pcap capture files
+*.pcap
+pcaps/
+video_test/results/*/video_*.pcap
+
+
+# graphify generated files (local/temporal)
+graphify-out/manifest.json
+graphify-out/cost.json
+
+# MT7916 stability test results and agent artifacts
+sdr-telemetry/scripts/results/
+sdr-telemetry/docs/agents/
+docs/raw/outputs/
+
+# opencode session cache
+.opencode/

@@ -1,0 +1,18 @@
+[Unit]
+Description=SDR Telemetry Server
+After=network-online.target batman.service
+Wants=network-online.target batman.service
+Requires=batman.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/k200/scripts
+ExecStart=/usr/local/bin/sdr_server --config /etc/sdr-telemetry/server.json
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

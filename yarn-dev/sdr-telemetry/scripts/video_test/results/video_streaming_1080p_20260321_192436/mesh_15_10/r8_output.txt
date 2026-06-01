@@ -1,0 +1,83 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.10
+RTT Calculations:
+============================================================
+Sample 1: RR at 0.170s, SR at 0.000s, DLSR=0.165s
+  RTT = (0.170 - 0.000) - 0.165 = 5.20ms
+Sample 2: RR at 6.160s, SR at 6.084s, DLSR=0.061s
+  RTT = (6.160 - 6.084) - 0.061 = 14.67ms
+Sample 3: RR at 12.228s, SR at 11.270s, DLSR=0.954s
+  RTT = (12.228 - 11.270) - 0.954 = 4.43ms
+Sample 4: RR at 18.065s, SR at 16.273s, DLSR=1.788s
+  RTT = (18.065 - 16.273) - 1.788 = 4.20ms
+Sample 5: RR at 24.091s, SR at 20.887s, DLSR=3.195s
+  RTT = (24.091 - 20.887) - 3.195 = 8.71ms
+Sample 6: RR at 30.159s, SR at 28.954s, DLSR=1.199s
+  RTT = (30.159 - 28.954) - 1.199 = 6.54ms
+Sample 7: RR at 33.702s, SR at 32.853s, DLSR=0.843s
+  RTT = (33.702 - 32.853) - 0.843 = 6.02ms
+Sample 8: RR at 37.888s, SR at 35.967s, DLSR=1.915s
+  RTT = (37.888 - 35.967) - 1.915 = 5.57ms
+Sample 9: RR at 43.615s, SR at 43.270s, DLSR=0.339s
+  RTT = (43.615 - 43.270) - 0.339 = 6.24ms
+Sample 10: RR at 49.739s, SR at 48.889s, DLSR=0.846s
+  RTT = (49.739 - 48.889) - 0.846 = 4.52ms
+Sample 11: RR at 55.704s, SR at 53.464s, DLSR=2.234s
+  RTT = (55.704 - 53.464) - 2.234 = 6.06ms
+Sample 12: RR at 60.826s, SR at 59.469s, DLSR=1.353s
+  RTT = (60.826 - 59.469) - 1.353 = 4.07ms
+Sample 13: RR at 66.454s, SR at 64.868s, DLSR=1.575s
+  RTT = (66.454 - 64.868) - 1.575 = 10.18ms
+Sample 14: RR at 72.328s, SR at 70.157s, DLSR=2.166s
+  RTT = (72.328 - 70.157) - 2.166 = 4.78ms
+Sample 15: RR at 74.924s, SR at 74.782s, DLSR=0.133s
+  RTT = (74.924 - 74.782) - 0.133 = 9.74ms
+Sample 16: RR at 79.793s, SR at 74.782s, DLSR=5.002s
+  RTT = (79.793 - 74.782) - 5.002 = 9.75ms
+Sample 17: RR at 83.708s, SR at 80.491s, DLSR=3.211s
+  RTT = (83.708 - 80.491) - 3.211 = 6.22ms
+Sample 18: RR at 89.764s, SR at 88.753s, DLSR=0.998s
+  RTT = (89.764 - 88.753) - 0.998 = 13.23ms
+Sample 19: RR at 94.689s, SR at 93.577s, DLSR=1.105s
+  RTT = (94.689 - 93.577) - 1.105 = 7.30ms
+Sample 20: RR at 98.316s, SR at 97.747s, DLSR=0.555s
+  RTT = (98.316 - 97.747) - 0.555 = 13.25ms
+Sample 21: RR at 103.776s, SR at 101.225s, DLSR=2.545s
+  RTT = (103.776 - 101.225) - 2.545 = 4.95ms
+Sample 22: RR at 108.266s, SR at 107.031s, DLSR=1.230s
+  RTT = (108.266 - 107.031) - 1.230 = 4.82ms
+Sample 23: RR at 113.922s, SR at 111.941s, DLSR=1.975s
+  RTT = (113.922 - 111.941) - 1.975 = 6.25ms
+Sample 24: RR at 120.057s, SR at 115.891s, DLSR=4.161s
+  RTT = (120.057 - 115.891) - 4.161 = 5.94ms
+Sample 25: RR at 123.715s, SR at 121.686s, DLSR=2.018s
+  RTT = (123.715 - 121.686) - 2.018 = 10.81ms
+Sample 26: RR at 126.371s, SR at 121.686s, DLSR=4.676s
+  RTT = (126.371 - 121.686) - 4.676 = 10.13ms
+Sample 27: RR at 131.437s, SR at 131.310s, DLSR=0.124s
+  RTT = (131.437 - 131.310) - 0.124 = 4.16ms
+Sample 28: RR at 137.137s, SR at 135.081s, DLSR=2.042s
+  RTT = (137.137 - 135.081) - 2.042 = 14.30ms
+Sample 29: RR at 143.154s, SR at 140.881s, DLSR=2.258s
+  RTT = (143.154 - 140.881) - 2.258 = 14.47ms
+Sample 30: RR at 146.054s, SR at 145.255s, DLSR=0.792s
+  RTT = (146.054 - 145.255) - 0.792 = 7.73ms
+Sample 31: RR at 149.879s, SR at 148.657s, DLSR=1.212s
+  RTT = (149.879 - 148.657) - 1.212 = 10.15ms
+Sample 32: RR at 155.177s, SR at 152.131s, DLSR=3.040s
+  RTT = (155.177 - 152.131) - 3.040 = 6.88ms
+Sample 33: RR at 160.656s, SR at 158.072s, DLSR=2.575s
+  RTT = (160.656 - 158.072) - 2.575 = 8.28ms
+Sample 34: RR at 165.786s, SR at 162.735s, DLSR=3.046s
+  RTT = (165.786 - 162.735) - 3.046 = 5.35ms
+Sample 35: RR at 168.970s, SR at 167.014s, DLSR=1.941s
+  RTT = (168.970 - 167.014) - 1.941 = 15.29ms
+Sample 36: RR at 171.440s, SR at 171.009s, DLSR=0.421s
+  RTT = (171.440 - 171.009) - 0.421 = 9.58ms
+Sample 37: RR at 175.989s, SR at 171.009s, DLSR=4.969s
+  RTT = (175.989 - 171.009) - 4.969 = 11.61ms
+============================================================
+Average RTT: 8.15ms
+Min RTT: 4.07ms
+Max RTT: 15.29ms
+Sample count: 37
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/video_streaming_1080p_20260321_192436/mesh_15_10/video_rtt_r8.csv

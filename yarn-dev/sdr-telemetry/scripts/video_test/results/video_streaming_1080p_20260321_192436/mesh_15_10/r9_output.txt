@@ -1,0 +1,83 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.10
+RTT Calculations:
+============================================================
+Sample 1: RR at 0.909s, SR at 0.000s, DLSR=0.886s
+  RTT = (0.909 - 0.000) - 0.886 = 23.29ms
+Sample 2: RR at 6.714s, SR at 3.323s, DLSR=3.382s
+  RTT = (6.714 - 3.323) - 3.382 = 9.10ms
+Sample 3: RR at 11.422s, SR at 8.594s, DLSR=2.823s
+  RTT = (11.422 - 8.594) - 2.823 = 4.43ms
+Sample 4: RR at 16.432s, SR at 12.947s, DLSR=3.481s
+  RTT = (16.432 - 12.947) - 3.481 = 4.25ms
+Sample 5: RR at 20.433s, SR at 19.768s, DLSR=0.646s
+  RTT = (20.433 - 19.768) - 0.646 = 18.24ms
+Sample 6: RR at 23.278s, SR at 19.768s, DLSR=3.488s
+  RTT = (23.278 - 19.768) - 3.488 = 21.06ms
+Sample 7: RR at 25.843s, SR at 24.121s, DLSR=1.715s
+  RTT = (25.843 - 24.121) - 1.715 = 6.27ms
+Sample 8: RR at 31.444s, SR at 28.335s, DLSR=3.093s
+  RTT = (31.444 - 28.335) - 3.093 = 15.55ms
+Sample 9: RR at 34.181s, SR at 31.763s, DLSR=2.412s
+  RTT = (34.181 - 31.763) - 2.412 = 5.85ms
+Sample 10: RR at 39.646s, SR at 37.495s, DLSR=2.146s
+  RTT = (39.646 - 37.495) - 2.146 = 5.11ms
+Sample 11: RR at 44.842s, SR at 43.322s, DLSR=1.512s
+  RTT = (44.842 - 43.322) - 1.512 = 7.91ms
+Sample 12: RR at 50.509s, SR at 48.875s, DLSR=1.626s
+  RTT = (50.509 - 48.875) - 1.626 = 7.67ms
+Sample 13: RR at 56.313s, SR at 53.715s, DLSR=2.591s
+  RTT = (56.313 - 53.715) - 2.591 = 6.31ms
+Sample 14: RR at 62.271s, SR at 61.040s, DLSR=1.220s
+  RTT = (62.271 - 61.040) - 1.220 = 10.44ms
+Sample 15: RR at 66.664s, SR at 61.040s, DLSR=5.616s
+  RTT = (66.664 - 61.040) - 5.616 = 7.96ms
+Sample 16: RR at 72.629s, SR at 71.951s, DLSR=0.670s
+  RTT = (72.629 - 71.951) - 0.670 = 8.58ms
+Sample 17: RR at 78.724s, SR at 77.202s, DLSR=1.507s
+  RTT = (78.724 - 77.202) - 1.507 = 13.83ms
+Sample 18: RR at 83.996s, SR at 82.425s, DLSR=1.566s
+  RTT = (83.996 - 82.425) - 1.566 = 4.23ms
+Sample 19: RR at 88.645s, SR at 88.337s, DLSR=0.299s
+  RTT = (88.645 - 88.337) - 0.299 = 8.50ms
+Sample 20: RR at 92.831s, SR at 88.337s, DLSR=4.486s
+  RTT = (92.831 - 88.337) - 4.486 = 8.23ms
+Sample 21: RR at 96.966s, SR at 92.893s, DLSR=4.069s
+  RTT = (96.966 - 92.893) - 4.069 = 4.03ms
+Sample 22: RR at 100.902s, SR at 97.819s, DLSR=3.076s
+  RTT = (100.902 - 97.819) - 3.076 = 6.93ms
+Sample 23: RR at 106.927s, SR at 103.967s, DLSR=2.944s
+  RTT = (106.927 - 103.967) - 2.944 = 15.30ms
+Sample 24: RR at 111.389s, SR at 108.238s, DLSR=3.134s
+  RTT = (111.389 - 108.238) - 3.134 = 17.36ms
+Sample 25: RR at 117.022s, SR at 112.046s, DLSR=4.971s
+  RTT = (117.022 - 112.046) - 4.971 = 4.39ms
+Sample 26: RR at 123.113s, SR at 118.043s, DLSR=5.060s
+  RTT = (123.113 - 118.043) - 5.060 = 9.28ms
+Sample 27: RR at 127.649s, SR at 126.224s, DLSR=1.421s
+  RTT = (127.649 - 126.224) - 1.421 = 4.07ms
+Sample 28: RR at 130.993s, SR at 128.958s, DLSR=2.030s
+  RTT = (130.993 - 128.958) - 2.030 = 4.79ms
+Sample 29: RR at 136.278s, SR at 133.368s, DLSR=2.895s
+  RTT = (136.278 - 133.368) - 2.895 = 14.86ms
+Sample 30: RR at 140.475s, SR at 139.083s, DLSR=1.386s
+  RTT = (140.475 - 139.083) - 1.386 = 6.49ms
+Sample 31: RR at 146.059s, SR at 144.889s, DLSR=1.165s
+  RTT = (146.059 - 144.889) - 1.165 = 5.65ms
+Sample 32: RR at 149.849s, SR at 144.889s, DLSR=4.955s
+  RTT = (149.849 - 144.889) - 4.955 = 5.63ms
+Sample 33: RR at 154.345s, SR at 150.231s, DLSR=4.107s
+  RTT = (154.345 - 150.231) - 4.107 = 6.99ms
+Sample 34: RR at 159.757s, SR at 155.865s, DLSR=3.889s
+  RTT = (159.757 - 155.865) - 3.889 = 4.17ms
+Sample 35: RR at 164.521s, SR at 161.297s, DLSR=3.210s
+  RTT = (164.521 - 161.297) - 3.210 = 13.27ms
+Sample 36: RR at 169.409s, SR at 167.204s, DLSR=2.191s
+  RTT = (169.409 - 167.204) - 2.191 = 13.26ms
+Sample 37: RR at 174.488s, SR at 171.330s, DLSR=3.153s
+  RTT = (174.488 - 171.330) - 3.153 = 4.52ms
+============================================================
+Average RTT: 9.13ms
+Min RTT: 4.03ms
+Max RTT: 23.29ms
+Sample count: 37
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/video_streaming_1080p_20260321_192436/mesh_15_10/video_rtt_r9.csv

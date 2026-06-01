@@ -1,0 +1,8 @@
+experiment,node,loss_pct,transfer_mb,bandwidth_kbps,jitter_ms,total_packets,lost_packets
+baseline,drone-11,74,1.87,.632,2.248,15003,11090
+baseline,drone-150,N/A,7.06,1.97,2.960,15003,192
+baseline,drone-153,0,7.19,2.01,2.979,15003,0
+baseline,drone-154,N/A,7.15,2.00,3.141,15003,6
+baseline,drone-155,N/A,7.05,1.97,2.985,15003,223
+baseline,drone-156,68,2.31,.823,7.404,15003,10169
+baseline,drone-157,N/A,7.05,1.97,3.289,15003,223

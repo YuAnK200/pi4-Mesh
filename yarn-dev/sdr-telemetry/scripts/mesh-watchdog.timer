@@ -1,0 +1,11 @@
+[Unit]
+Description=Run batman-adv mesh watchdog every 30 seconds
+Requires=mesh-watchdog.service
+
+[Timer]
+OnBootSec=30
+OnUnitActiveSec=30
+AccuracySec=5
+
+[Install]
+WantedBy=timers.target

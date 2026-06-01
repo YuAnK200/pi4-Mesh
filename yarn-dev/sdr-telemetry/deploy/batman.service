@@ -1,0 +1,12 @@
+[Unit]
+Description=Batman-adv Mesh Network
+Before=sdr-client.service
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/k200/scripts/batman_setup.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

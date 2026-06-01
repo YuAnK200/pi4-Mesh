@@ -1,0 +1,4 @@
+Bandwidth,Metric,Value,Unit
+20MHz,TCP,,Mbps
+40MHz,TCP,,Mbps
+80MHz,TCP,,Mbps

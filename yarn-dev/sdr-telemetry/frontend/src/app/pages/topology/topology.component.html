@@ -1,0 +1,22 @@
+<div class="topology-page">
+  <div class="graph-container" #graphContainer>
+    <svg #graphSvg></svg>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot online"></span> Online</div>
+    <div class="legend-item"><span class="legend-dot offline"></span> Offline</div>
+    <span class="legend-sep"></span>
+    <div class="legend-item"><span class="legend-line good"></span> Good &nbsp;(TQ ≥ 200 · RSSI ≥ -65dBm)</div>
+    <div class="legend-item"><span class="legend-line medium"></span> Medium (TQ 100-199 · RSSI -65~-80dBm)</div>
+    <div class="legend-item"><span class="legend-line bad"></span> Poor &nbsp;(TQ < 100 · RSSI < -80dBm)</div>
+  </div>
+  <div class="control-panel">
+    <label class="custom-checkbox">
+      <input type="checkbox"
+        [checked]="isLeaderLocked"
+        (change)="toggleLocked()" />
+      <span class="checkmark"></span>  
+      Lock Leader Position
+    </label>
+  </div>
+</div>

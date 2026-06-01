@@ -1,0 +1,2 @@
+round,avg_rtt_ms,min_rtt_ms,max_rtt_ms,samples,tx_ip,rx_ip,video
+1,8.61,4.09,47.99,38,10.0.0.15,10.0.0.10,/tmp/test_720p_3min.mp4

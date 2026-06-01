@@ -1,0 +1,8 @@
+experiment,node,loss_pct,transfer_mb,bandwidth_kbps,jitter_ms,total_packets,lost_packets
+var5_unicast_replication,drone-11,0.49,7.12,2.00,2.529,15003,74
+var5_unicast_replication,drone-150,22,4.68,1.30,5.255,12599,2790
+var5_unicast_replication,drone-153,22,4.60,1.28,5.321,12400,2747
+var5_unicast_replication,drone-154,0.3,7.13,1.99,3.142,15003,45
+var5_unicast_replication,drone-155,11,6.09,1.70,4.081,14343,1581
+var5_unicast_replication,drone-156,8.2,6.34,1.78,4.092,14476,1186
+var5_unicast_replication,drone-157,21,4.52,1.26,5.719,11983,2498

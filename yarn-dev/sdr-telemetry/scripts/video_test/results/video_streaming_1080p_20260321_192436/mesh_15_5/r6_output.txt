@@ -1,0 +1,83 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.5
+RTT Calculations:
+============================================================
+Sample 1: RR at 5.477s, SR at 4.815s, DLSR=0.655s
+  RTT = (5.477 - 4.815) - 0.655 = 6.84ms
+Sample 2: RR at 9.183s, SR at 4.815s, DLSR=4.364s
+  RTT = (9.183 - 4.815) - 4.364 = 3.09ms
+Sample 3: RR at 14.077s, SR at 13.863s, DLSR=0.209s
+  RTT = (14.077 - 13.863) - 0.209 = 5.01ms
+Sample 4: RR at 18.545s, SR at 13.863s, DLSR=4.677s
+  RTT = (18.545 - 13.863) - 4.677 = 5.31ms
+Sample 5: RR at 22.484s, SR at 19.677s, DLSR=2.803s
+  RTT = (22.484 - 19.677) - 2.803 = 3.31ms
+Sample 6: RR at 28.633s, SR at 25.237s, DLSR=3.384s
+  RTT = (28.633 - 25.237) - 3.384 = 12.29ms
+Sample 7: RR at 34.673s, SR at 34.488s, DLSR=0.178s
+  RTT = (34.673 - 34.488) - 0.178 = 6.24ms
+Sample 8: RR at 38.977s, SR at 34.488s, DLSR=4.481s
+  RTT = (38.977 - 34.488) - 4.481 = 7.08ms
+Sample 9: RR at 43.252s, SR at 40.588s, DLSR=2.661s
+  RTT = (43.252 - 40.588) - 2.661 = 2.86ms
+Sample 10: RR at 48.609s, SR at 44.831s, DLSR=3.763s
+  RTT = (48.609 - 44.831) - 3.763 = 14.53ms
+Sample 11: RR at 54.347s, SR at 50.331s, DLSR=4.008s
+  RTT = (54.347 - 50.331) - 4.008 = 8.09ms
+Sample 12: RR at 59.549s, SR at 56.338s, DLSR=3.206s
+  RTT = (59.549 - 56.338) - 3.206 = 5.18ms
+Sample 13: RR at 63.774s, SR at 60.630s, DLSR=3.137s
+  RTT = (63.774 - 60.630) - 3.137 = 7.46ms
+Sample 14: RR at 69.679s, SR at 66.418s, DLSR=3.258s
+  RTT = (69.679 - 66.418) - 3.258 = 3.07ms
+Sample 15: RR at 75.357s, SR at 71.502s, DLSR=3.848s
+  RTT = (75.357 - 71.502) - 3.848 = 6.37ms
+Sample 16: RR at 78.896s, SR at 75.955s, DLSR=2.938s
+  RTT = (78.896 - 75.955) - 2.938 = 2.83ms
+Sample 17: RR at 84.147s, SR at 80.213s, DLSR=3.931s
+  RTT = (84.147 - 80.213) - 3.931 = 3.94ms
+Sample 18: RR at 87.937s, SR at 86.149s, DLSR=1.783s
+  RTT = (87.937 - 86.149) - 1.783 = 5.63ms
+Sample 19: RR at 92.393s, SR at 90.928s, DLSR=1.463s
+  RTT = (92.393 - 90.928) - 1.463 = 3.06ms
+Sample 20: RR at 95.402s, SR at 95.199s, DLSR=0.192s
+  RTT = (95.402 - 95.199) - 0.192 = 10.28ms
+Sample 21: RR at 99.772s, SR at 95.199s, DLSR=4.559s
+  RTT = (99.772 - 95.199) - 4.559 = 13.20ms
+Sample 22: RR at 103.944s, SR at 100.538s, DLSR=3.401s
+  RTT = (103.944 - 100.538) - 3.401 = 5.60ms
+Sample 23: RR at 109.485s, SR at 105.428s, DLSR=4.054s
+  RTT = (109.485 - 105.428) - 4.054 = 3.02ms
+Sample 24: RR at 114.276s, SR at 113.791s, DLSR=0.478s
+  RTT = (114.276 - 113.791) - 0.478 = 6.67ms
+Sample 25: RR at 119.960s, SR at 119.482s, DLSR=0.475s
+  RTT = (119.960 - 119.482) - 0.475 = 2.88ms
+Sample 26: RR at 123.664s, SR at 119.482s, DLSR=4.178s
+  RTT = (123.664 - 119.482) - 4.178 = 3.32ms
+Sample 27: RR at 128.989s, SR at 124.309s, DLSR=4.675s
+  RTT = (128.989 - 124.309) - 4.675 = 4.61ms
+Sample 28: RR at 133.967s, SR at 129.982s, DLSR=3.979s
+  RTT = (133.967 - 129.982) - 3.979 = 5.46ms
+Sample 29: RR at 138.724s, SR at 134.527s, DLSR=4.194s
+  RTT = (138.724 - 134.527) - 4.194 = 3.04ms
+Sample 30: RR at 142.379s, SR at 139.737s, DLSR=2.635s
+  RTT = (142.379 - 139.737) - 2.635 = 7.17ms
+Sample 31: RR at 146.339s, SR at 145.361s, DLSR=0.975s
+  RTT = (146.339 - 145.361) - 0.975 = 3.37ms
+Sample 32: RR at 151.176s, SR at 148.623s, DLSR=2.546s
+  RTT = (151.176 - 148.623) - 2.546 = 7.16ms
+Sample 33: RR at 155.161s, SR at 153.173s, DLSR=1.983s
+  RTT = (155.161 - 153.173) - 1.983 = 4.79ms
+Sample 34: RR at 159.102s, SR at 157.968s, DLSR=1.128s
+  RTT = (159.102 - 157.968) - 1.128 = 6.30ms
+Sample 35: RR at 164.765s, SR at 164.030s, DLSR=0.717s
+  RTT = (164.765 - 164.030) - 0.717 = 18.33ms
+Sample 36: RR at 169.378s, SR at 164.030s, DLSR=5.331s
+  RTT = (169.378 - 164.030) - 5.331 = 16.96ms
+Sample 37: RR at 174.880s, SR at 173.657s, DLSR=1.220s
+  RTT = (174.880 - 173.657) - 1.220 = 3.23ms
+============================================================
+Average RTT: 6.42ms
+Min RTT: 2.83ms
+Max RTT: 18.33ms
+Sample count: 37
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/video_streaming_1080p_20260321_192436/mesh_15_5/video_rtt_r6.csv

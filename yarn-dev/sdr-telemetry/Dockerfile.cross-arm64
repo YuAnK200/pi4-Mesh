@@ -1,0 +1,85 @@
+FROM ubuntu:22.04
+
+# Prevent interactive prompts during apt-get
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Update and install build dependencies and cross-compiler
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    pkg-config \
+    git \
+    g++-aarch64-linux-gnu \
+    gcc-aarch64-linux-gnu \
+    libzmq3-dev \
+    autoconf \
+    automake \
+    libtool \
+    libbsd-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+
+# Build libzstd from source for aarch64 cross-compilation. The host
+# libzstd-dev (amd64) cannot satisfy the aarch64 link, so we vendor
+# a known-good static build into the cross sysroot.
+RUN cd /tmp && \
+    GIT_SSL_NO_VERIFY=1 git clone --depth 1 --branch v1.5.6 https://github.com/facebook/zstd.git && \
+    cd zstd/build/cmake && \
+    mkdir build && cd build && \
+    cmake .. \
+        -DCMAKE_SYSTEM_NAME=Linux \
+        -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
+        -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc \
+        -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ \
+        -DCMAKE_INSTALL_PREFIX=/usr/aarch64-linux-gnu \
+        -DZSTD_BUILD_PROGRAMS=OFF \
+        -DZSTD_BUILD_SHARED=OFF \
+        -DZSTD_BUILD_STATIC=ON \
+        -DZSTD_BUILD_TESTS=OFF && \
+    make -j$(nproc) && \
+    make install
+
+# Build libzmq from source for aarch64 cross-compilation (static only to avoid libbsd issue)
+RUN cd /tmp && \
+    GIT_SSL_NO_VERIFY=1 git clone --depth 1 --branch v4.3.5 https://github.com/zeromq/libzmq.git && \
+    cd libzmq && \
+    mkdir build && cd build && \
+    cmake .. \
+        -DCMAKE_SYSTEM_NAME=Linux \
+        -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
+        -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc \
+        -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ \
+        -DCMAKE_INSTALL_PREFIX=/usr/aarch64-linux-gnu \
+        -DBUILD_SHARED=OFF \
+        -DBUILD_STATIC=ON \
+        -DWITH_LIBSODIUM=OFF \
+        -DENABLE_DRAFTS=OFF \
+        -DBUILD_TESTS=OFF && \
+    make -j$(nproc) && \
+    make install && \
+    ldconfig
+
+# NOTE: cppzmq headers are bundled in third_party/cppzmq/
+
+# Build spdlog from source for aarch64 cross-compilation (header-only, but need cmake config)
+RUN cd /tmp && \
+    GIT_SSL_NO_VERIFY=1 git clone --depth 1 --branch v1.12.0 https://github.com/gabime/spdlog.git && \
+    cd spdlog && \
+    mkdir build && cd build && \
+    cmake .. \
+        -DCMAKE_SYSTEM_NAME=Linux \
+        -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
+        -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc \
+        -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ \
+        -DCMAKE_INSTALL_PREFIX=/usr/aarch64-linux-gnu \
+        -DSPDLOG_BUILD_EXAMPLE=OFF \
+        -DSPDLOG_BUILD_TESTS=OFF \
+        -DSPDLOG_BUILD_BENCH=OFF && \
+    make -j$(nproc) && \
+    make install
+
+# Create a build directory
+WORKDIR /workspace
+
+# Run build as the entrypoint
+CMD [ "./scripts/docker_build_arm_entrypoint.sh" ]

@@ -1,0 +1,11 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.11
+RTT Calculations:
+============================================================
+Sample 1: RR at 0.255s, SR at 0.000s, DLSR=0.254s
+  RTT = (0.255 - 0.000) - 0.254 = 1.35ms
+============================================================
+Average RTT: 1.35ms
+Min RTT: 1.35ms
+Max RTT: 1.35ms
+Sample count: 1
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/video_streaming_720p_20260321_155830/mesh_15_11/video_rtt_r1.csv

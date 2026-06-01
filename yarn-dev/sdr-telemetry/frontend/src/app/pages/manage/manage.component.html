@@ -1,0 +1,188 @@
+<div class="manage-page">
+  <div class="page-header">
+    <h1>Management</h1>
+  </div>
+
+  <div class="manage-layout">
+    <!-- Left: Drone List -->
+    <div class="panel drone-list-panel">
+      <div class="panel-header">
+        <h2>Drones</h2>
+        <span class="drone-count">{{ drones.length }}</span>
+      </div>
+      <div class="drone-list">
+        @if (drones.length === 0) {
+          <p class="empty-text">No drones connected.</p>
+        }
+        @for (drone of drones; track drone.drone_ip) {
+          <div
+            class="drone-item"
+            [class.selected]="selectedDrone === drone.drone_ip"
+            (click)="selectDrone(drone.drone_ip)"
+          >
+            <span class="drone-status-dot" [class.online]="drone.online"></span>
+            <div class="drone-item-info">
+              <span class="drone-item-ip">{{ drone.drone_ip }}</span>
+              @if (drone.drone_id) {
+                <span class="drone-item-id">{{ drone.drone_id }}</span>
+              }
+            </div>
+            <span class="drone-item-status">{{ drone.online ? 'Online' : 'Offline' }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Right: Tab panel -->
+    <div class="panel tab-panel">
+      <div class="tab-bar">
+        <button
+          class="tab-btn"
+          [class.active]="activeTab === 'console'"
+          (click)="activeTab = 'console'"
+        >
+          Command Console
+        </button>
+        <button
+          class="tab-btn"
+          [class.active]="activeTab === 'role'"
+          (click)="activeTab = 'role'"
+        >
+          Role Configuration
+        </button>
+      </div>
+
+      <!-- Command Console Tab -->
+      @if (activeTab === 'console') {
+        <div class="tab-content">
+          @if (!selectedDrone) {
+            <p class="select-hint">Select a drone from the list to begin.</p>
+          } @else {
+            <div class="console-target">
+              <span class="console-target-label">Target</span>
+              <span class="console-target-ip">{{ selectedDrone }}</span>
+            </div>
+          }
+
+          <div class="quick-actions-section">
+            <div class="quick-actions-label">Quick Actions</div>
+            <div class="quick-actions">
+              <button class="btn btn-quick" (click)="quickCommand('batctl o', 'Show Originators')" [disabled]="!selectedDrone">
+                <span class="quick-icon">◎</span>
+                <span>Show Originators</span>
+              </button>
+              <button class="btn btn-quick" (click)="quickCommand('batctl n', 'Show Neighbors')" [disabled]="!selectedDrone">
+                <span class="quick-icon">⊕</span>
+                <span>Show Neighbors</span>
+              </button>
+              <button class="btn btn-quick" (click)="quickCommand('ip addr show eth0', 'Show IP Addresses')" [disabled]="!selectedDrone">
+                <span class="quick-icon">⊞</span>
+                <span>Show IP Addresses</span>
+              </button>
+              <button class="btn btn-quick" (click)="quickCommand('batctl gw_mode', 'Gateway Mode')" [disabled]="!selectedDrone">
+                <span class="quick-icon">⚙</span>
+                <span>Gateway Mode</span>
+              </button>
+              <button class="btn btn-quick warning" (click)="quickCommand('bash /home/k200/mesh_restart.sh', 'Restart Mesh')" [disabled]="!selectedDrone">
+                <span class="quick-icon">↺</span>
+                <span>Restart Mesh</span>
+              </button>
+              <button class="btn btn-quick danger" (click)="quickCommand('reboot', 'Reboot')" [disabled]="!selectedDrone">
+                <span class="quick-icon">⏻</span>
+                <span>Reboot</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TODO: Add a command input field -->
+          <div class="form-group">
+            <label>Command</label>
+            <input
+              type="text"
+              [ngModel]="displayCommand"
+              (ngModelChange)="onCommandInput($event)"
+              class="form-input mono"
+              placeholder="e.g. ifconfig, ip addr show"
+              (keydown.enter)="sendCommand()"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Timeout (ms)</label>
+            <input
+              type="number"
+              [(ngModel)]="timeoutMs"
+              class="form-input"
+              min="1000"
+              max="60000"
+              step="1000"
+            />
+          </div>
+
+          <!-- TODO: Add a send command button -->
+          <button class="btn btn-primary" (click)="sendCommand()" [disabled]="!selectedDrone || !command">
+            Send Command
+          </button>
+
+          @if (lastResponse) {
+            <div class="response-box" [class.error]="lastResponse.error || lastResponse.exit_code !== 0 && lastResponse.exit_code != null">
+              <div class="response-header">
+                @if (lastResponse.error) { ✗ Error }
+                @else if (lastResponse.status === 'completed') {
+                  {{ lastResponse.exit_code === 0 ? '✓' : '✗' }}
+                  Exit {{ lastResponse.exit_code }}
+                  @if (lastResponse.timed_out) { · Timed out }
+                  @if (lastResponse.duration_ms != null) { · {{ lastResponse.duration_ms }}ms }
+                }
+                @else { ✓ Sent — waiting for result... }
+              </div>
+              @if (lastResponse.stdout) {
+                <pre class="response-body">{{ formatOutput(lastResponse.stdout) }}</pre>
+              }
+              @if (lastResponse.stderr) {
+                <pre class="response-body stderr">{{ lastResponse.stderr }}</pre>
+              }
+              @if (lastResponse.error) {
+                <pre class="response-body">{{ lastResponse.error }}</pre>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Role Configuration Tab -->
+      @if (activeTab === 'role') {
+        <div class="tab-content">
+          <p class="panel-desc">Set drone role in mesh network.</p>
+          @if (drones.length === 0) {
+            <p class="empty-text">No drones connected.</p>
+          }
+          @for (drone of drones; track drone.drone_ip) {
+            <div class="role-row">
+              <div class="role-info">
+                <span class="drone-icon" [class.online]="drone.online">●</span>
+                <span class="drone-ip">{{ drone.drone_ip }}</span>
+              </div>
+              <div class="role-actions">
+                <button
+                  class="btn btn-sm btn-accent"
+                  (click)="setRole(drone.drone_ip, 'leader')"
+                  [disabled]="!drone.online"
+                >
+                  Leader
+                </button>
+                <button
+                  class="btn btn-sm"
+                  (click)="setRole(drone.drone_ip, 'follower')"
+                  [disabled]="!drone.online"
+                >
+                  Follower
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

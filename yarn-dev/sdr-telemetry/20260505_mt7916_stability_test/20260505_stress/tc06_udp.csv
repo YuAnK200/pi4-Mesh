@@ -1,0 +1,4 @@
+Target_Mbps,Actual_Mbps,Loss_pct,Jitter_ms
+200,198,0.85,0.178
+500,447,2.3,0.030
+800,432,2.8,0.027

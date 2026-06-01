@@ -1,0 +1,13 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.11
+RTT Calculations:
+============================================================
+Sample 1: RR at 6.399s, SR at 1.859s, DLSR=4.538s
+  RTT = (6.399 - 1.859) - 4.538 = 1.43ms
+Sample 2: RR at 10.598s, SR at 9.077s, DLSR=8.737s
+  RTT = (10.598 - 9.077) - 8.737 = -7215.97ms
+Traceback (most recent call last):
+  File "/home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/rtcp_rtt_from_capture.py", line 114, in <module>
+    calculate_rtt(pcap_file, tx_ip, rx_ip, csv_file)
+  File "/home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/rtcp_rtt_from_capture.py", line 51, in calculate_rtt
+    dlsr = int(parts[1])
+ValueError: invalid literal for int() with base 10: ''

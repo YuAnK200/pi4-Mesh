@@ -1,0 +1,83 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.11
+RTT Calculations:
+============================================================
+Sample 1: RR at 0.395s, SR at 0.000s, DLSR=0.393s
+  RTT = (0.395 - 0.000) - 0.393 = 1.74ms
+Sample 2: RR at 6.141s, SR at 5.547s, DLSR=0.590s
+  RTT = (6.141 - 5.547) - 0.590 = 2.83ms
+Sample 3: RR at 11.504s, SR at 9.743s, DLSR=1.755s
+  RTT = (11.504 - 9.743) - 1.755 = 6.68ms
+Sample 4: RR at 17.412s, SR at 15.695s, DLSR=1.716s
+  RTT = (17.412 - 15.695) - 1.716 = 1.31ms
+Sample 5: RR at 21.600s, SR at 21.542s, DLSR=0.055s
+  RTT = (21.600 - 21.542) - 0.055 = 3.36ms
+Sample 6: RR at 25.903s, SR at 21.542s, DLSR=4.358s
+  RTT = (25.903 - 21.542) - 4.358 = 3.25ms
+Sample 7: RR at 29.724s, SR at 26.743s, DLSR=2.979s
+  RTT = (29.724 - 26.743) - 2.979 = 1.91ms
+Sample 8: RR at 35.183s, SR at 32.330s, DLSR=2.848s
+  RTT = (35.183 - 32.330) - 2.848 = 4.79ms
+Sample 9: RR at 40.488s, SR at 37.456s, DLSR=3.030s
+  RTT = (40.488 - 37.456) - 3.030 = 1.47ms
+Sample 10: RR at 46.344s, SR at 43.008s, DLSR=3.331s
+  RTT = (46.344 - 43.008) - 3.331 = 4.42ms
+Sample 11: RR at 52.430s, SR at 52.375s, DLSR=0.046s
+  RTT = (52.430 - 52.375) - 0.046 = 7.96ms
+Sample 12: RR at 56.927s, SR at 54.588s, DLSR=2.337s
+  RTT = (56.927 - 54.588) - 2.337 = 1.31ms
+Sample 13: RR at 61.560s, SR at 59.952s, DLSR=1.605s
+  RTT = (61.560 - 59.952) - 1.605 = 1.78ms
+Sample 14: RR at 64.708s, SR at 59.952s, DLSR=4.754s
+  RTT = (64.708 - 59.952) - 4.754 = 1.79ms
+Sample 15: RR at 67.853s, SR at 65.178s, DLSR=2.673s
+  RTT = (67.853 - 65.178) - 2.673 = 2.19ms
+Sample 16: RR at 70.594s, SR at 69.840s, DLSR=0.753s
+  RTT = (70.594 - 69.840) - 0.753 = 1.29ms
+Sample 17: RR at 76.131s, SR at 75.777s, DLSR=0.351s
+  RTT = (76.131 - 75.777) - 0.351 = 2.23ms
+Sample 18: RR at 80.978s, SR at 80.552s, DLSR=0.422s
+  RTT = (80.978 - 80.552) - 0.422 = 4.67ms
+Sample 19: RR at 87.069s, SR at 86.497s, DLSR=0.571s
+  RTT = (87.069 - 86.497) - 0.571 = 1.51ms
+Sample 20: RR at 92.777s, SR at 91.899s, DLSR=0.876s
+  RTT = (92.777 - 91.899) - 0.876 = 2.36ms
+Sample 21: RR at 97.097s, SR at 95.366s, DLSR=1.729s
+  RTT = (97.097 - 95.366) - 1.729 = 1.33ms
+Sample 22: RR at 102.835s, SR at 100.246s, DLSR=2.585s
+  RTT = (102.835 - 100.246) - 2.585 = 3.98ms
+Sample 23: RR at 106.772s, SR at 106.026s, DLSR=0.744s
+  RTT = (106.772 - 106.026) - 0.744 = 1.53ms
+Sample 24: RR at 110.416s, SR at 110.368s, DLSR=0.041s
+  RTT = (110.416 - 110.368) - 0.041 = 7.08ms
+Sample 25: RR at 114.435s, SR at 113.926s, DLSR=0.508s
+  RTT = (114.435 - 113.926) - 0.508 = 1.33ms
+Sample 26: RR at 118.970s, SR at 113.926s, DLSR=5.042s
+  RTT = (118.970 - 113.926) - 5.042 = 1.28ms
+Sample 27: RR at 123.188s, SR at 119.651s, DLSR=3.532s
+  RTT = (123.188 - 119.651) - 3.532 = 4.55ms
+Sample 28: RR at 126.930s, SR at 124.983s, DLSR=1.944s
+  RTT = (126.930 - 124.983) - 1.944 = 1.65ms
+Sample 29: RR at 130.636s, SR at 130.051s, DLSR=0.583s
+  RTT = (130.636 - 130.051) - 0.583 = 1.82ms
+Sample 30: RR at 135.558s, SR at 135.045s, DLSR=0.512s
+  RTT = (135.558 - 135.045) - 0.512 = 1.70ms
+Sample 31: RR at 141.188s, SR at 141.050s, DLSR=0.134s
+  RTT = (141.188 - 141.050) - 0.134 = 3.89ms
+Sample 32: RR at 147.333s, SR at 145.872s, DLSR=1.459s
+  RTT = (147.333 - 145.872) - 1.459 = 1.34ms
+Sample 33: RR at 151.862s, SR at 150.006s, DLSR=1.855s
+  RTT = (151.862 - 150.006) - 1.855 = 1.54ms
+Sample 34: RR at 155.916s, SR at 152.710s, DLSR=3.202s
+  RTT = (155.916 - 152.710) - 3.202 = 4.30ms
+Sample 35: RR at 160.010s, SR at 157.774s, DLSR=2.235s
+  RTT = (160.010 - 157.774) - 2.235 = 1.50ms
+Sample 36: RR at 165.688s, SR at 163.738s, DLSR=1.949s
+  RTT = (165.688 - 163.738) - 1.949 = 1.33ms
+Sample 37: RR at 171.704s, SR at 168.413s, DLSR=3.290s
+  RTT = (171.704 - 168.413) - 3.290 = 1.73ms
+============================================================
+Average RTT: 2.72ms
+Min RTT: 1.28ms
+Max RTT: 7.96ms
+Sample count: 37
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/video_streaming_1080p_20260321_192436/ethernet_15_11/video_rtt_r5.csv

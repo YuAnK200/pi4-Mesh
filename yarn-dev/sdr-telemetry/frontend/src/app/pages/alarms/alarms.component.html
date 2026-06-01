@@ -1,0 +1,53 @@
+<div class="alarms-page">
+  <div class="page-header">
+    <h1>Alarms</h1>
+    <div class="header-stats">
+      <div class="stat-pill" [class.danger]="activeCount > 0">
+        <span class="stat-label">Active</span>
+        <span class="stat-value">{{ activeCount }}</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Total</span>
+        <span class="stat-value">{{ alarms.length }}</span>
+      </div>
+    </div>
+  </div>
+
+  @if (alarms.length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">✓</div>
+      <h3>No alarms</h3>
+      <p>All systems operational.</p>
+    </div>
+  } @else {
+    <div class="alarm-list">
+      @for (alarm of alarms; track alarm.id) {
+        <div class="alarm-item" [class]="alarm.severity" [class.ack]="alarm.acknowledged">
+          <div class="alarm-icon">
+            @switch (alarm.severity) {
+              @case ('critical') { <span>✗</span> }
+              @case ('warning') { <span>⚠</span> }
+              @case ('info') { <span>ℹ</span> }
+            }
+          </div>
+          <div class="alarm-body">
+            <div class="alarm-header-row">
+              <span class="alarm-source">{{ alarm.source_ip }}</span>
+              <span class="alarm-severity-badge">{{ alarm.severity | uppercase }}</span>
+              <span class="alarm-time">{{ formatTime(alarm.timestamp) }}</span>
+            </div>
+            <div class="alarm-message">{{ alarm.message }}</div>
+          </div>
+          <button
+            class="ack-btn"
+            (click)="acknowledge(alarm.id)"
+            [disabled]="alarm.acknowledged"
+            [title]="alarm.acknowledged ? 'Acknowledged' : 'Acknowledge'"
+          >
+            {{ alarm.acknowledged ? '✓' : '○' }}
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

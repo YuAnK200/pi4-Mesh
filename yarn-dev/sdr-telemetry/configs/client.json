@@ -1,0 +1,24 @@
+{
+  "kcp": {
+    "mtu": 1200,
+    "nodelay": 1,
+    "interval_ms": 10,
+    "resend": 2,
+    "nc": 1,
+    "sndwnd": 128,
+    "rcvwnd": 128
+  },
+  "client": {
+    "server_ip": "127.0.0.1",
+    "server_port": 12345,
+    "send_interval_ms": 1000,
+    "mesh_interface": "mesh0",
+    "drone_id": "drone-01"
+
+  },
+  "fc_telemetry": {
+    "bind_ip": "0.0.0.0",
+    "port": 20000,
+    "stale_ms": 5000
+  }
+}

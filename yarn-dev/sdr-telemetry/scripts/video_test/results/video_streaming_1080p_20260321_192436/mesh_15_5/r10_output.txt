@@ -1,0 +1,81 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.5
+RTT Calculations:
+============================================================
+Sample 1: RR at 0.247s, SR at 0.000s, DLSR=0.243s
+  RTT = (0.247 - 0.000) - 0.243 = 3.84ms
+Sample 2: RR at 6.102s, SR at 5.076s, DLSR=1.017s
+  RTT = (6.102 - 5.076) - 1.017 = 7.91ms
+Sample 3: RR at 11.232s, SR at 10.906s, DLSR=0.319s
+  RTT = (11.232 - 10.906) - 0.319 = 6.57ms
+Sample 4: RR at 14.780s, SR at 14.352s, DLSR=0.426s
+  RTT = (14.780 - 14.352) - 0.426 = 3.03ms
+Sample 5: RR at 20.627s, SR at 18.921s, DLSR=1.700s
+  RTT = (20.627 - 18.921) - 1.700 = 6.01ms
+Sample 6: RR at 26.455s, SR at 23.424s, DLSR=3.028s
+  RTT = (26.455 - 23.424) - 3.028 = 3.03ms
+Sample 7: RR at 31.207s, SR at 30.891s, DLSR=0.313s
+  RTT = (31.207 - 30.891) - 0.313 = 3.48ms
+Sample 8: RR at 36.678s, SR at 36.402s, DLSR=0.273s
+  RTT = (36.678 - 36.402) - 0.273 = 3.00ms
+Sample 9: RR at 41.914s, SR at 36.402s, DLSR=5.509s
+  RTT = (41.914 - 36.402) - 5.509 = 2.89ms
+Sample 10: RR at 47.643s, SR at 47.016s, DLSR=0.625s
+  RTT = (47.643 - 47.016) - 0.625 = 2.97ms
+Sample 11: RR at 52.268s, SR at 47.016s, DLSR=5.244s
+  RTT = (52.268 - 47.016) - 5.244 = 7.74ms
+Sample 12: RR at 58.114s, SR at 53.047s, DLSR=5.064s
+  RTT = (58.114 - 53.047) - 5.064 = 3.21ms
+Sample 13: RR at 61.761s, SR at 58.396s, DLSR=3.355s
+  RTT = (61.761 - 58.396) - 3.355 = 9.13ms
+Sample 14: RR at 67.796s, SR at 64.007s, DLSR=3.786s
+  RTT = (67.796 - 64.007) - 3.786 = 3.40ms
+Sample 15: RR at 73.376s, SR at 71.539s, DLSR=1.833s
+  RTT = (73.376 - 71.539) - 1.833 = 3.95ms
+Sample 16: RR at 78.857s, SR at 76.457s, DLSR=2.397s
+  RTT = (78.857 - 76.457) - 2.397 = 3.27ms
+Sample 17: RR at 81.937s, SR at 81.541s, DLSR=0.393s
+  RTT = (81.937 - 81.541) - 0.393 = 3.22ms
+Sample 18: RR at 86.103s, SR at 85.930s, DLSR=0.166s
+  RTT = (86.103 - 85.930) - 0.166 = 7.92ms
+Sample 19: RR at 90.041s, SR at 85.930s, DLSR=4.104s
+  RTT = (90.041 - 85.930) - 4.104 = 6.63ms
+Sample 20: RR at 95.411s, SR at 91.744s, DLSR=3.664s
+  RTT = (95.411 - 91.744) - 3.664 = 3.07ms
+Sample 21: RR at 101.175s, SR at 96.826s, DLSR=4.341s
+  RTT = (101.175 - 96.826) - 4.341 = 7.43ms
+Sample 22: RR at 106.741s, SR at 101.436s, DLSR=5.299s
+  RTT = (106.741 - 101.436) - 5.299 = 6.01ms
+Sample 23: RR at 110.901s, SR at 106.839s, DLSR=4.055s
+  RTT = (110.901 - 106.839) - 4.055 = 7.23ms
+Sample 24: RR at 115.003s, SR at 112.772s, DLSR=2.228s
+  RTT = (115.003 - 112.772) - 2.228 = 3.49ms
+Sample 25: RR at 120.621s, SR at 118.624s, DLSR=1.994s
+  RTT = (120.621 - 118.624) - 1.994 = 2.84ms
+Sample 26: RR at 124.441s, SR at 123.500s, DLSR=0.928s
+  RTT = (124.441 - 123.500) - 0.928 = 12.99ms
+Sample 27: RR at 130.277s, SR at 127.774s, DLSR=2.501s
+  RTT = (130.277 - 127.774) - 2.501 = 2.87ms
+Sample 28: RR at 134.004s, SR at 132.552s, DLSR=1.446s
+  RTT = (134.004 - 132.552) - 1.446 = 5.39ms
+Sample 29: RR at 139.996s, SR at 139.511s, DLSR=0.482s
+  RTT = (139.996 - 139.511) - 0.482 = 4.14ms
+Sample 30: RR at 145.872s, SR at 144.606s, DLSR=1.258s
+  RTT = (145.872 - 144.606) - 1.258 = 6.92ms
+Sample 31: RR at 148.887s, SR at 144.606s, DLSR=4.275s
+  RTT = (148.887 - 144.606) - 4.275 = 6.01ms
+Sample 32: RR at 153.973s, SR at 153.734s, DLSR=0.235s
+  RTT = (153.973 - 153.734) - 0.235 = 4.46ms
+Sample 33: RR at 158.523s, SR at 153.734s, DLSR=4.785s
+  RTT = (158.523 - 153.734) - 4.785 = 4.21ms
+Sample 34: RR at 164.539s, SR at 163.829s, DLSR=0.704s
+  RTT = (164.539 - 163.829) - 0.704 = 5.88ms
+Sample 35: RR at 170.432s, SR at 168.829s, DLSR=1.594s
+  RTT = (170.432 - 168.829) - 1.594 = 8.47ms
+Sample 36: RR at 175.805s, SR at 174.435s, DLSR=1.366s
+  RTT = (175.805 - 174.435) - 1.366 = 3.98ms
+============================================================
+Average RTT: 5.18ms
+Min RTT: 2.84ms
+Max RTT: 12.99ms
+Sample count: 36
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/video_streaming_1080p_20260321_192436/mesh_15_5/video_rtt_r10.csv

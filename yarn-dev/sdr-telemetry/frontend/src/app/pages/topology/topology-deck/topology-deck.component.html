@@ -1,0 +1,92 @@
+<div class="topology-page">
+    <div class="page-header">
+      <h1>Mesh Topology</h1>
+      <div class="header-actions">
+        <span class="node-count">{{ nodeCount }} nodes · {{ linkCount }} links</span>
+      </div>
+      <button class="topology-toggle" (click)="toggle()">
+        Switch to {{ activeToggle() === 'M' ? '&ensp;D3' : 'Map' }}
+      </button>
+    </div>
+    <div class="topology-wrapper">
+      <div class="sub-container" [ngClass]="{'opacity-zero': activeToggle()!='M'}">
+        <div class="deck-container">
+            <!-- Deck.gl canvas container -->
+            <canvas #deckCanvas class="deck-canvas"></canvas>
+        </div>
+
+        <!-- Tooltip -->
+        <div class="deck-tooltip" [class.visible]="tooltip.visible"
+            [style.left.px]="tooltip.x" [style.top.px]="tooltip.y">
+        <div class="tt-title">{{ tooltip.title }}</div>
+        @for(r of tooltip.rows; track $index)
+        {
+            <div class="tt-row">
+                <span class="tt-key">{{ r.key }}</span>
+                <span class="tt-val" [style.color]="r.color">{{ r.val }}</span>
+            </div>
+            }
+        </div>
+
+        <!-- Legend -->
+        <div class="legend-hover">
+            <div class="legend-title">RSSI Signal</div>
+            <div class="legend-rssi legend-tq">
+                <span class="tq-dot" style="background:var(--danger)"></span>Weak
+                <span class="tq-dot" style="background:var(--warning)"></span>> -80
+                <span class="tq-dot" style="background:var(--accent)"></span>> -65
+            </div>
+
+            <div class="legend-title">Link TQ</div>
+            <div class="legend-tq">
+                <span class="tq-dot" style="background:var(--danger)"></span>Low
+                <span class="tq-dot" style="background:var(--warning)"></span>Med
+                <span class="tq-dot" style="background:var(--success)"></span>High
+            </div>
+
+            <!-- Controls -->
+            <div class="legend-title">Controls</div>
+            <div class="tip-mouse-section">
+                <!-- 滑鼠示意圖 -->
+                <svg height="40" width="26.67" viewBox="0 0 26.67 40" class="mouse-svg">
+                    <rect stroke-width="1" stroke="rgba(88, 166, 255,0.4)" 
+                        fill="none" rx="12" height="34.67" width="24" y="1.33" x="1.33"></rect>
+                    <line stroke-width="0.67" stroke="rgba(88, 166, 255,0.4)" 
+                        y2="18.67" x2="13.33" y1="1.33" x1="13.33"></line>
+                    <path stroke="none" fill="rgba(88, 166, 255,0.5)" 
+                        d="M1.33 13.33 Q1.33 1.33 13.33 1.33 L13.33 18.67 Q1.33 18.67 1.33 13.33z"></path>
+                    <path stroke="none" fill="rgba(88, 166, 255,0.3)" 
+                        d="M26.33 13.33 Q26.33 1.33 13.33 1.33 L13.33 18.67 Q26.33 18.67 26.33 13.33z"></path>
+                    <rect fill="rgba(88, 166, 255,0.8)" rx="2" height="8" width="4" y="6.67" x="11.33"></rect>
+                </svg>
+                <div class="legend-tq tip-labels">
+                    <span class="tip-dot left"></span>Pan
+                    <span class="tip-dot right"></span>Rotate
+                    <span class="tip-dot scroll"></span>Zoom
+                </div>
+            </div>
+        </div>
+
+        <div class="layer-toggle-panel">
+            <div class="legend-title">Layers</div>
+            @for(item of layerItems; track $index){
+            <label class="custom-checkbox">
+              <input type="checkbox"
+                [checked]="layerVisibility[item.key]"
+                (change)="toggleLayer(item.key)" />
+              <span class="checkmark"></span>  
+              {{ item.label }}
+            </label>}
+          </div>
+        
+        <!-- copyright -->
+        <div class="copyright">
+            &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors.
+            Drone by Silly Fear <a href="https://creativecommons.org/licenses/by/3.0/">CC-BY</a> via <a href="https://poly.pizza/m/3Ae_y67lzvd">Poly Pizza</a>
+        </div>
+      </div>    
+      <div class="sub-container" [ngClass]="{'opacity-zero': activeToggle()=='M'}">
+        <app-topology [isActive]="activeToggle()!='M'"></app-topology>
+      </div>  
+    </div>    
+</div>

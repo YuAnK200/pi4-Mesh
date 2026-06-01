@@ -1,0 +1,12 @@
+[Unit]
+Description=Batman-adv Mesh Network (Gateway Mode)
+Before=sdr-client.service sdr-server.service
+After=network-online.target wpa_supplicant.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/k200/scripts/batman_setup.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

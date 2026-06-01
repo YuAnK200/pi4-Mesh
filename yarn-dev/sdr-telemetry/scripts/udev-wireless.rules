@@ -1,0 +1,9 @@
+# Fix wireless interface names based on MAC addresses
+# wlan0 = brcmfmac (SDIO) - for mesh
+# wlan1 = iwlwifi (Intel) - for AP connection
+
+# SDIO brcmfmac (mesh) -> wlan0
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="2c:cf:67:de:45:74", NAME="wlan0"
+
+# Intel iwlwifi (AP) -> wlan1
+SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="ac:45:ef:1e:e7:a9", NAME="wlan1"

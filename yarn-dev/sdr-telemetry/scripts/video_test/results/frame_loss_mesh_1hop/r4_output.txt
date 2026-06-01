@@ -1,0 +1,89 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.11
+RTT Calculations:
+============================================================
+Sample 1: RR at 1.746s, SR at 1.115s, DLSR=0.630s
+  RTT = (1.746 - 1.115) - 0.630 = 1.69ms
+Sample 2: RR at 7.363s, SR at 6.444s, DLSR=0.918s
+  RTT = (7.363 - 6.444) - 0.918 = 1.43ms
+Sample 3: RR at 12.631s, SR at 11.989s, DLSR=0.641s
+  RTT = (12.631 - 11.989) - 0.641 = 1.69ms
+Sample 4: RR at 18.173s, SR at 17.685s, DLSR=0.486s
+  RTT = (18.173 - 17.685) - 0.486 = 2.35ms
+Sample 5: RR at 23.000s, SR at 21.602s, DLSR=1.397s
+  RTT = (23.000 - 21.602) - 1.397 = 1.55ms
+Sample 6: RR at 28.895s, SR at 27.092s, DLSR=1.801s
+  RTT = (28.895 - 27.092) - 1.801 = 1.69ms
+Sample 7: RR at 32.940s, SR at 32.626s, DLSR=0.312s
+  RTT = (32.940 - 32.626) - 0.312 = 1.60ms
+Sample 8: RR at 35.961s, SR at 32.626s, DLSR=3.333s
+  RTT = (35.961 - 32.626) - 3.333 = 1.79ms
+Sample 9: RR at 42.093s, SR at 37.817s, DLSR=4.274s
+  RTT = (42.093 - 37.817) - 4.274 = 1.72ms
+Sample 10: RR at 46.147s, SR at 42.972s, DLSR=3.173s
+  RTT = (46.147 - 42.972) - 3.173 = 1.46ms
+Sample 11: RR at 50.629s, SR at 47.688s, DLSR=2.937s
+  RTT = (50.629 - 47.688) - 2.937 = 3.21ms
+Sample 12: RR at 53.303s, SR at 52.184s, DLSR=1.111s
+  RTT = (53.303 - 52.184) - 1.111 = 8.29ms
+Sample 13: RR at 55.962s, SR at 52.184s, DLSR=3.770s
+  RTT = (55.962 - 52.184) - 3.770 = 8.20ms
+Sample 14: RR at 59.067s, SR at 56.550s, DLSR=2.511s
+  RTT = (59.067 - 56.550) - 2.511 = 6.97ms
+Sample 15: RR at 61.826s, SR at 60.137s, DLSR=1.687s
+  RTT = (61.826 - 60.137) - 1.687 = 1.42ms
+Sample 16: RR at 67.507s, SR at 66.210s, DLSR=1.296s
+  RTT = (67.507 - 66.210) - 1.296 = 1.55ms
+Sample 17: RR at 73.189s, SR at 71.179s, DLSR=2.008s
+  RTT = (73.189 - 71.179) - 2.008 = 2.10ms
+Sample 18: RR at 79.029s, SR at 76.304s, DLSR=2.722s
+  RTT = (79.029 - 76.304) - 2.722 = 2.86ms
+Sample 19: RR at 81.208s, SR at 79.867s, DLSR=1.339s
+  RTT = (81.208 - 79.867) - 1.339 = 1.58ms
+Sample 20: RR at 85.821s, SR at 83.103s, DLSR=2.714s
+  RTT = (85.821 - 83.103) - 2.714 = 4.04ms
+Sample 21: RR at 89.316s, SR at 88.803s, DLSR=0.512s
+  RTT = (89.316 - 88.803) - 0.512 = 1.39ms
+Sample 22: RR at 93.819s, SR at 88.803s, DLSR=5.014s
+  RTT = (93.819 - 88.803) - 5.014 = 2.02ms
+Sample 23: RR at 99.809s, SR at 94.949s, DLSR=4.858s
+  RTT = (99.809 - 94.949) - 4.858 = 1.47ms
+Sample 24: RR at 103.047s, SR at 99.933s, DLSR=3.113s
+  RTT = (103.047 - 99.933) - 3.113 = 1.67ms
+Sample 25: RR at 108.886s, SR at 107.919s, DLSR=0.960s
+  RTT = (108.886 - 107.919) - 0.960 = 6.92ms
+Sample 26: RR at 112.209s, SR at 111.434s, DLSR=0.773s
+  RTT = (112.209 - 111.434) - 0.773 = 1.57ms
+Sample 27: RR at 117.210s, SR at 115.970s, DLSR=1.238s
+  RTT = (117.210 - 115.970) - 1.238 = 1.53ms
+Sample 28: RR at 121.072s, SR at 120.244s, DLSR=0.827s
+  RTT = (121.072 - 120.244) - 0.827 = 1.33ms
+Sample 29: RR at 123.792s, SR at 120.244s, DLSR=3.546s
+  RTT = (123.792 - 120.244) - 3.546 = 1.58ms
+Sample 30: RR at 127.416s, SR at 125.257s, DLSR=2.158s
+  RTT = (127.416 - 125.257) - 2.158 = 1.86ms
+Sample 31: RR at 132.744s, SR at 130.013s, DLSR=2.729s
+  RTT = (132.744 - 130.013) - 2.729 = 1.37ms
+Sample 32: RR at 135.892s, SR at 135.789s, DLSR=0.096s
+  RTT = (135.892 - 135.789) - 0.096 = 7.19ms
+Sample 33: RR at 140.327s, SR at 139.058s, DLSR=1.268s
+  RTT = (140.327 - 139.058) - 1.268 = 1.47ms
+Sample 34: RR at 146.174s, SR at 144.759s, DLSR=1.414s
+  RTT = (146.174 - 144.759) - 1.414 = 1.55ms
+Sample 35: RR at 151.797s, SR at 149.455s, DLSR=2.340s
+  RTT = (151.797 - 149.455) - 2.340 = 1.73ms
+Sample 36: RR at 156.205s, SR at 153.877s, DLSR=2.327s
+  RTT = (156.205 - 153.877) - 2.327 = 1.30ms
+Sample 37: RR at 161.736s, SR at 157.925s, DLSR=3.809s
+  RTT = (161.736 - 157.925) - 3.809 = 2.51ms
+Sample 38: RR at 166.425s, SR at 166.319s, DLSR=0.104s
+  RTT = (166.425 - 166.319) - 0.104 = 2.37ms
+Sample 39: RR at 170.498s, SR at 166.319s, DLSR=4.178s
+  RTT = (170.498 - 166.319) - 4.178 = 1.88ms
+Sample 40: RR at 174.716s, SR at 170.802s, DLSR=3.912s
+  RTT = (174.716 - 170.802) - 3.912 = 1.44ms
+============================================================
+Average RTT: 2.53ms
+Min RTT: 1.30ms
+Max RTT: 8.29ms
+Sample count: 40
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/frame_loss_mesh_1hop/video_rtt_r4.csv

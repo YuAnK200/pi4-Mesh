@@ -1,0 +1,22 @@
+[Unit]
+Description=SDR Telemetry Client
+After=network-online.target batman.service
+Wants=network-online.target batman.service
+Requires=batman.service
+
+Description=SDR Telemetry Client
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=k200
+WorkingDirectory=/home/k200/workspace/yarn/sdr-telemetry
+ExecStart=/home/k200/workspace/yarn/sdr-telemetry/build/bin/sdr_client --config /home/k200/workspace/yarn/sdr-telemetry/configs/client.json
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

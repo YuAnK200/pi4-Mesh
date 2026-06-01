@@ -1,0 +1,1 @@
+{"nodes": [], "edges": [{"source": "sdr::Config", "target": "nlohmann::json", "relation": "uses", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "sdr-telemetry/src/common/config.cpp", "source_location": 9, "weight": 1.0}], "hyperedges": []}

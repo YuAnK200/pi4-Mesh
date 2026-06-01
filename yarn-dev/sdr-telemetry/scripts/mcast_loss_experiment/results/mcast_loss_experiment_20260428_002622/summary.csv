@@ -1,0 +1,8 @@
+experiment,node,loss_pct,transfer_mb,bandwidth_kbps,jitter_ms,total_packets,lost_packets
+var6_time_division,drone-11,40,4.29,1.19,2.326,15003,6010
+var6_time_division,drone-150,24,5.46,1.52,3.417,15003,3543
+var6_time_division,drone-153,16,5.98,1.66,3.423,15003,2460
+var6_time_division,drone-154,27,5.22,1.44,2.613,15003,4066
+var6_time_division,drone-155,19,5.80,1.61,3.368,15003,2832
+var6_time_division,drone-156,19,5.79,1.61,3.409,15003,2864
+var6_time_division,drone-157,35,4.62,1.28,3.382,15003,5314

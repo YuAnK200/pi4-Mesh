@@ -1,0 +1,83 @@
+Calculating RTT: TX=10.0.0.15, RX=10.0.0.11
+RTT Calculations:
+============================================================
+Sample 1: RR at 6.894s, SR at 2.428s, DLSR=4.463s
+  RTT = (6.894 - 2.428) - 4.463 = 2.28ms
+Sample 2: RR at 11.011s, SR at 7.855s, DLSR=3.152s
+  RTT = (11.011 - 7.855) - 3.152 = 3.20ms
+Sample 3: RR at 14.298s, SR at 11.711s, DLSR=2.586s
+  RTT = (14.298 - 11.711) - 2.586 = 1.20ms
+Sample 4: RR at 19.584s, SR at 17.128s, DLSR=2.452s
+  RTT = (19.584 - 17.128) - 2.452 = 4.37ms
+Sample 5: RR at 25.569s, SR at 22.515s, DLSR=3.053s
+  RTT = (25.569 - 22.515) - 3.053 = 1.31ms
+Sample 6: RR at 30.156s, SR at 26.796s, DLSR=3.359s
+  RTT = (30.156 - 26.796) - 3.359 = 1.74ms
+Sample 7: RR at 34.220s, SR at 31.003s, DLSR=3.216s
+  RTT = (34.220 - 31.003) - 3.216 = 1.23ms
+Sample 8: RR at 36.756s, SR at 36.126s, DLSR=0.626s
+  RTT = (36.756 - 36.126) - 0.626 = 4.67ms
+Sample 9: RR at 42.390s, SR at 40.654s, DLSR=1.734s
+  RTT = (42.390 - 40.654) - 1.734 = 2.33ms
+Sample 10: RR at 47.911s, SR at 45.363s, DLSR=2.547s
+  RTT = (47.911 - 45.363) - 2.547 = 1.28ms
+Sample 11: RR at 53.239s, SR at 49.717s, DLSR=3.520s
+  RTT = (53.239 - 49.717) - 3.520 = 2.33ms
+Sample 12: RR at 59.185s, SR at 55.799s, DLSR=3.384s
+  RTT = (59.185 - 55.799) - 3.384 = 2.53ms
+Sample 13: RR at 64.400s, SR at 59.723s, DLSR=4.676s
+  RTT = (64.400 - 59.723) - 4.676 = 1.40ms
+Sample 14: RR at 68.152s, SR at 65.755s, DLSR=2.395s
+  RTT = (68.152 - 65.755) - 2.395 = 2.22ms
+Sample 15: RR at 72.863s, SR at 70.373s, DLSR=2.489s
+  RTT = (72.863 - 70.373) - 2.489 = 1.18ms
+Sample 16: RR at 75.629s, SR at 73.648s, DLSR=1.979s
+  RTT = (75.629 - 73.648) - 1.979 = 1.28ms
+Sample 17: RR at 78.209s, SR at 78.164s, DLSR=0.043s
+  RTT = (78.209 - 78.164) - 0.043 = 1.41ms
+Sample 18: RR at 82.042s, SR at 78.164s, DLSR=3.877s
+  RTT = (82.042 - 78.164) - 3.877 = 1.48ms
+Sample 19: RR at 87.903s, SR at 84.208s, DLSR=3.693s
+  RTT = (87.903 - 84.208) - 3.693 = 1.49ms
+Sample 20: RR at 92.727s, SR at 89.777s, DLSR=2.948s
+  RTT = (92.727 - 89.777) - 2.948 = 1.53ms
+Sample 21: RR at 97.554s, SR at 95.342s, DLSR=2.207s
+  RTT = (97.554 - 95.342) - 2.207 = 4.98ms
+Sample 22: RR at 101.134s, SR at 100.546s, DLSR=0.587s
+  RTT = (101.134 - 100.546) - 0.587 = 1.33ms
+Sample 23: RR at 106.929s, SR at 104.280s, DLSR=2.648s
+  RTT = (106.929 - 104.280) - 2.648 = 1.50ms
+Sample 24: RR at 111.540s, SR at 110.252s, DLSR=1.285s
+  RTT = (111.540 - 110.252) - 1.285 = 2.17ms
+Sample 25: RR at 115.166s, SR at 110.252s, DLSR=4.912s
+  RTT = (115.166 - 110.252) - 4.912 = 2.23ms
+Sample 26: RR at 118.591s, SR at 116.023s, DLSR=2.564s
+  RTT = (118.591 - 116.023) - 2.564 = 4.18ms
+Sample 27: RR at 124.724s, SR at 124.269s, DLSR=0.451s
+  RTT = (124.724 - 124.269) - 0.451 = 3.10ms
+Sample 28: RR at 130.840s, SR at 130.025s, DLSR=0.811s
+  RTT = (130.840 - 130.025) - 0.811 = 3.98ms
+Sample 29: RR at 135.838s, SR at 134.008s, DLSR=1.828s
+  RTT = (135.838 - 134.008) - 1.828 = 1.47ms
+Sample 30: RR at 138.633s, SR at 137.094s, DLSR=1.536s
+  RTT = (138.633 - 137.094) - 1.536 = 2.74ms
+Sample 31: RR at 143.995s, SR at 142.778s, DLSR=1.216s
+  RTT = (143.995 - 142.778) - 1.216 = 1.20ms
+Sample 32: RR at 150.012s, SR at 147.869s, DLSR=2.141s
+  RTT = (150.012 - 147.869) - 2.141 = 1.38ms
+Sample 33: RR at 155.347s, SR at 151.525s, DLSR=3.821s
+  RTT = (155.347 - 151.525) - 3.821 = 1.04ms
+Sample 34: RR at 160.761s, SR at 157.047s, DLSR=3.713s
+  RTT = (160.761 - 157.047) - 3.713 = 1.14ms
+Sample 35: RR at 164.524s, SR at 161.801s, DLSR=2.721s
+  RTT = (164.524 - 161.801) - 2.721 = 1.59ms
+Sample 36: RR at 170.461s, SR at 167.347s, DLSR=3.112s
+  RTT = (170.461 - 167.347) - 3.112 = 1.70ms
+Sample 37: RR at 175.880s, SR at 170.556s, DLSR=5.321s
+  RTT = (175.880 - 170.556) - 5.321 = 2.93ms
+============================================================
+Average RTT: 2.14ms
+Min RTT: 1.04ms
+Max RTT: 4.98ms
+Sample count: 37
+CSV saved: /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/results/video_streaming_720p_20260321_155830/mesh_15_11/video_rtt_r9.csv

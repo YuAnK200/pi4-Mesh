@@ -1,0 +1,181 @@
+#!/bin/bash
+#
+# Single RTCP RTT Test - called by master script
+# Usage: ./run_rtcp_rtt_test.sh_single <tx_mgmt> <tx_mesh> <rx_mgmt> <rx_mesh> <duration> <rounds> <results_dir>
+#
+# Example: ./run_rtcp_rtt_test.sh_single 10.101.129.15 10.0.0.15 10.101.129.16 10.0.0.16 60 10 /tmp/results
+
+set -e
+
+TX_MGMT=$1
+TX_MESH=$2
+RX_MGMT=$3
+RX_MESH=$4
+DURATION=${5:-60}
+ROUNDS=${6:-10}
+RESULTS_DIR=$7
+
+if [ -z "$TX_MGMT" ] || [ -z "$RX_MESH" ]; then
+    echo "Usage: $0 <tx_mgmt> <tx_mesh> <rx_mgmt> <rx_mesh> <duration> <rounds> <results_dir>"
+    exit 1
+fi
+
+mkdir -p ${RESULTS_DIR}
+
+echo "=========================================="
+echo "RTCP RTT Test: ${TX_MESH} (TX) → ${RX_MESH} (RX)"
+echo "TX Mgmt: ${TX_MGMT}"
+echo "RX Mgmt: ${RX_MGMT}"
+echo "Duration: ${DURATION}s per round"
+echo "Rounds: ${ROUNDS}"
+echo "Results: ${RESULTS_DIR}"
+echo "=========================================="
+
+echo "[1/4] Checking connectivity..."
+ssh -o ConnectTimeout=5 ${TX_MGMT} "echo 'TX OK'" || { echo "TX not reachable"; exit 1; }
+ssh -o ConnectTimeout=5 ${RX_MGMT} "echo 'RX OK'" || { echo "RX not reachable"; exit 1; }
+
+echo "[2/4] Ensuring test video exists on TX..."
+ssh ${TX_MGMT} "ls -la /tmp/test_720p_3min.mp4" || { echo "Test video not found on TX"; exit 1; }
+
+TOTAL_AVG=0
+ROUND_PASS=0
+
+for ((round=1; round<=ROUNDS; round++)); do
+    echo ""
+    echo "=== Round ${round}/${ROUNDS} ==="
+    
+    PCAP_FILE="/tmp/rtcp_r${round}.pcap"
+    CSV_FILE="${RESULTS_DIR}/rtcp_rtt_r${round}.csv"
+    
+    echo "[3/4] Starting tshark capture on TX..."
+    ssh ${TX_MGMT} "sudo pkill -9 tshark 2>/dev/null; sudo tshark -i any -w ${PCAP_FILE} 'port 5001' > /tmp/tshark.log 2>&1 &"
+    sleep 3
+    
+    echo "Starting RX pipeline..."
+    ssh ${RX_MGMT} "pkill -9 gst-launch-1.0 2>/dev/null; sleep 1; \
+gst-launch-1.0 -e rtpbin name=rtpbin latency=50 \
+  udpsrc port=5000 caps='application/x-rtp,media=video,clock-rate=90000,encoding-name=H264' ! \
+  rtpbin.recv_rtp_sink_0 rtpbin. ! rtph264depay ! h264parse ! avdec_h264 ! \
+  videoconvert ! fakesink sync=false \
+  udpsrc port=5001 ! rtpbin.recv_rtcp_sink_0 \
+  rtpbin.send_rtcp_src_0 ! udpsink host=${TX_MESH} port=5001 sync=false async=false > /tmp/rx.log 2>&1 &" &
+    
+    sleep 2
+    
+    echo "Starting TX pipeline..."
+    ssh ${TX_MGMT} "pkill -9 gst-launch-1.0 2>/dev/null; sleep 1; \
+gst-launch-1.0 -e rtpbin name=rtpbin latency=50 \
+  filesrc location=/tmp/test_720p_3min.mp4 ! decodebin ! videorate ! \
+  video/x-raw,framerate=30/1 ! videoconvert ! \
+  x264enc tune=zerolatency speed-preset=ultrafast bitrate=2000 ! \
+  rtph264pay pt=96 ! rtpbin.send_rtp_sink_0 \
+  rtpbin.send_rtp_src_0 ! udpsink host=${RX_MESH} port=5000 \
+  rtpbin.send_rtcp_src_0 ! udpsink host=${RX_MESH} port=5001 sync=false async=false \
+  udpsrc port=5001 ! rtpbin.recv_rtcp_sink_0 > /tmp/tx.log 2>&1 &" &
+    
+    echo "Running for ${DURATION} seconds..."
+    sleep ${DURATION}
+    
+    echo "Stopping pipelines..."
+    ssh ${TX_MGMT} "pkill -9 gst-launch-1.0 2>/dev/null" &
+    ssh ${RX_MGMT} "pkill -9 gst-launch-1.0 2>/dev/null" &
+    sleep 2
+    
+    echo "Stopping tshark and copying capture..."
+    ssh ${TX_MGMT} "sudo pkill -9 tshark; sudo chmod 666 ${PCAP_FILE} 2>/dev/null || true"
+    sleep 1
+    scp ${TX_MGMT}:${PCAP_FILE} ${RESULTS_DIR}/rtcp_r${round}.pcap 2>/dev/null || {
+        echo "Warning: Failed to copy pcap"
+    }
+    ssh ${TX_MGMT} "rm -f ${PCAP_FILE}" 2>/dev/null || true
+    
+    if [ -f "${RESULTS_DIR}/rtcp_r${round}.pcap" ]; then
+        echo "Analyzing RTT for round ${round}..."
+        python3 /home/k200/workspace/yarn/sdr-telemetry/scripts/video_test/rtcp_rtt_from_capture.py \
+            "${RESULTS_DIR}/rtcp_r${round}.pcap" \
+            ${TX_MESH} \
+            ${RX_MESH} \
+            ${CSV_FILE} > ${RESULTS_DIR}/r${round}_output.txt 2>&1 || true
+        
+        if [ -f "${CSV_FILE}" ]; then
+            ROUND_PASS=$((ROUND_PASS + 1))
+            
+            AVG=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Average RTT" | awk '{print $3}' | tr -d 'ms')
+            MIN=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Min RTT" | awk '{print $3}' | tr -d 'ms')
+            MAX=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Max RTT" | awk '{print $3}' | tr -d 'ms')
+            SAMPLES=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Sample count" | awk '{print $3}')
+            
+            echo "Round ${round}: Avg=${AVG}ms Min=${MIN}ms Max=${MAX}ms Samples=${SAMPLES}"
+            
+            if [ -n "$AVG" ]; then
+                TOTAL_AVG=$(echo "$TOTAL_AVG + $AVG" | bc)
+            fi
+        else
+            echo "Round ${round}: FAILED (no CSV)"
+        fi
+    else
+        echo "Round ${round}: FAILED (no capture)"
+    fi
+    
+    sleep 2
+done
+
+echo ""
+echo "=========================================="
+echo "Summary (${ROUND_PASS}/${ROUNDS} successful rounds)"
+echo "=========================================="
+
+if [ $ROUND_PASS -gt 0 ]; then
+    AVG_ALL=$(echo "scale=2; $TOTAL_AVG / $ROUND_PASS" | bc)
+    
+    echo "Average RTT: ${AVG_ALL}ms"
+    
+    echo ""
+    echo "Writing aggregated CSV..."
+    {
+        echo "round,avg_rtt_ms,min_rtt_ms,max_rtt_ms,samples,tx_ip,rx_ip"
+        for ((round=1; round<=ROUNDS; round++)); do
+            if [ -f "${RESULTS_DIR}/r${round}_output.txt" ]; then
+                AVG=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Average RTT" | awk '{print $3}' | tr -d 'ms')
+                MIN=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Min RTT" | awk '{print $3}' | tr -d 'ms')
+                MAX=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Max RTT" | awk '{print $3}' | tr -d 'ms')
+                SAMPLES=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Sample count" | awk '{print $3}')
+                if [ -n "$AVG" ]; then
+                    echo "${round},${AVG},${MIN},${MAX},${SAMPLES},${TX_MESH},${RX_MESH}"
+                fi
+            fi
+        done
+        echo "avg,${AVG_ALL},,," >> ${RESULTS_DIR}/aggregated_tmp.csv 2>/dev/null || true
+    } > "${RESULTS_DIR}/aggregated.csv"
+    
+    AVG_MIN=$(awk -F',' 'NR>1 && $2!="avg" {sum+=$3; cnt++} END {print sum/cnt}' ${RESULTS_DIR}/aggregated.csv 2>/dev/null || echo "0")
+    AVG_MAX=$(awk -F',' 'NR>1 && $2!="avg" {sum+=$4; cnt++} END {print sum/cnt}' ${RESULTS_DIR}/aggregated.csv 2>/dev/null || echo "0")
+    AVG_SAMPLES=$(awk -F',' 'NR>1 && $2!="avg" {sum+=$5; cnt++} END {print sum/cnt}' ${RESULTS_DIR}/aggregated.csv 2>/dev/null || echo "0")
+    
+    {
+        echo "round,avg_rtt_ms,min_rtt_ms,max_rtt_ms,samples,tx_ip,rx_ip"
+        for ((round=1; round<=ROUNDS; round++)); do
+            if [ -f "${RESULTS_DIR}/r${round}_output.txt" ]; then
+                AVG=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Average RTT" | awk '{print $3}' | tr -d 'ms')
+                MIN=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Min RTT" | awk '{print $3}' | tr -d 'ms')
+                MAX=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Max RTT" | awk '{print $3}' | tr -d 'ms')
+                SAMPLES=$(tail -5 ${RESULTS_DIR}/r${round}_output.txt 2>/dev/null | grep "Sample count" | awk '{print $3}')
+                if [ -n "$AVG" ]; then
+                    echo "${round},${AVG},${MIN},${MAX},${SAMPLES},${TX_MESH},${RX_MESH}"
+                fi
+            fi
+        done
+        echo "avg,${AVG_ALL},${AVG_MIN},${AVG_MAX},${AVG_SAMPLES},${TX_MESH},${RX_MESH}"
+    } > "${RESULTS_DIR}/aggregated.csv"
+    
+    echo "Aggregated CSV: ${RESULTS_DIR}/aggregated.csv"
+fi
+
+echo "=========================================="
+
+if [ $ROUND_PASS -eq $ROUNDS ]; then
+    exit 0
+else
+    exit 1
+fi

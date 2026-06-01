@@ -1,0 +1,8 @@
+experiment,node,loss_pct,transfer_mb,bandwidth_kbps,jitter_ms,total_packets,lost_packets
+var11_coverage_class,drone-11,ERROR,ERROR,ERROR,ERROR,ERROR,ERROR
+var11_coverage_class,drone-150,ERROR,ERROR,ERROR,ERROR,ERROR,ERROR
+var11_coverage_class,drone-153,43,4.11,1.14,3.457,15003,6381
+var11_coverage_class,drone-154,48,3.73,1.04,4.693,15003,7187
+var11_coverage_class,drone-155,43,4.09,1.13,3.328,15003,6416
+var11_coverage_class,drone-156,45,3.96,1.10,3.399,15003,6706
+var11_coverage_class,drone-157,75,1.79,.492,4.883,15003,11250

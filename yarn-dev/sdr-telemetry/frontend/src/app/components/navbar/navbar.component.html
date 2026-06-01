@@ -1,0 +1,33 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-text">SDR Mesh</span>
+  </div>
+  <div class="navbar-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <span class="nav-icon">⊞</span> Dashboard
+    </a>
+    <a routerLink="/topology" routerLinkActive="active">
+      <span class="nav-icon">◎</span> Topology
+    </a>
+    <a routerLink="/performance" routerLinkActive="active">
+      <span class="nav-icon">▤</span> Performance
+    </a>
+    <a routerLink="/manage" routerLinkActive="active">
+      <span class="nav-icon">⚙</span> Management
+    </a>
+    <a routerLink="/alarms" routerLinkActive="active">
+      <span class="nav-icon">⚠</span> Alarms
+      @if (alarmCount > 0) {
+        <span class="alarm-badge">{{ alarmCount }}</span>
+      }
+    </a>
+    <a routerLink="/setting" routerLinkActive="active">
+      <span class="nav-icon">⚒</span> Setting
+    </a>
+  </div>
+  <div class="navbar-status">
+    <span class="status-dot" [class.online]="connected"></span>
+    <span class="status-text">{{ connected ? 'Connected' : 'Disconnected' }}</span>
+  </div>
+</nav>

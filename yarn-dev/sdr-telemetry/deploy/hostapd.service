@@ -1,0 +1,14 @@
+[Unit]
+Description=Hostapd for batman-2g
+After=network-pre.target
+Before=network.target
+
+[Service]
+Type=forking
+ExecStartPre=/usr/local/bin/hostapd-pre.sh
+ExecStart=/usr/sbin/hostapd /etc/hostapd.conf -B
+ExecStartPost=/sbin/ip addr add 192.168.2.1/24 dev wlp3s0
+ExecReload=/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,26 @@
+<div class="perf-page">
+    <div class="page-header">
+      <h1>Setting</h1>
+    </div>
+
+    <div class="panel">
+        <div class="panel-content">
+            <form [formGroup]="ipForm" (ngSubmit)="save()">
+                <label>Web Socket Url</label>
+                <input type="text" formControlName="ipAddress" placeholder="Enter IP Address">
+              
+                <!-- 提示訊息 -->
+                @if(ipForm.get('ipAddress')?.touched && ipForm.get('ipAddress')?.invalid){
+                    <label class="label-danger">
+                    Please enter the correct IP address format
+                    </label>
+                }
+              
+                <!-- 當表單沒被動過 (pristine) 或 格式錯誤 (invalid) 時禁用按鈕 -->
+                <button class="btn btn-primary" type="submit" [disabled]="ipForm.pristine || ipForm.invalid">
+                  Save
+                </button>
+              </form>
+        </div>
+    </div>
+</div>

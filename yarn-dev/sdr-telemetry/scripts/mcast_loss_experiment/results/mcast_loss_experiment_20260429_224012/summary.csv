@@ -1,0 +1,8 @@
+experiment,node,loss_pct,transfer_mb,bandwidth_kbps,jitter_ms,total_packets,lost_packets
+var12_combined_wifi,drone-11,ERROR,ERROR,ERROR,ERROR,ERROR,ERROR
+var12_combined_wifi,drone-150,ERROR,ERROR,ERROR,ERROR,ERROR,ERROR
+var12_combined_wifi,drone-153,23,5.49,1.53,3.330,15003,3482
+var12_combined_wifi,drone-154,20,5.70,1.58,3.463,15003,3045
+var12_combined_wifi,drone-155,25,5.33,1.48,3.304,15003,3815
+var12_combined_wifi,drone-156,27,5.25,1.45,3.286,15003,3987
+var12_combined_wifi,drone-157,72,2.02,.553,4.536,15003,10766

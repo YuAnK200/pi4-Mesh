@@ -1,0 +1,65 @@
+services:
+  questdb:
+    image: questdb/questdb:8.2.3
+    ports:
+      - "9000:9000"   # HTTP (ILP write + Web Console)
+      - "8812:8812"   # PostgreSQL wire (SQL query)
+      - "9009:9009"   # ILP TCP (high-perf write)
+    volumes:
+      - questdb-data:/var/lib/questdb
+    environment:
+      - QDB_HTTP_ENABLED=true
+    restart: unless-stopped
+    networks:
+      - sdr-net
+
+  zmq-bridge:
+    build: ./zmq-bridge
+    depends_on:
+      - questdb
+    environment:
+      - ZMQ_ENDPOINT=${ZMQ_ENDPOINT:-tcp://${GATEWAY_MESH_IP}:5556}
+      - ZMQ_TOPIC=${ZMQ_TOPIC:-telemetry}
+      - QUESTDB_HOST=questdb
+      - QUESTDB_ILP_PORT=9009
+    restart: unless-stopped
+    networks:
+      - sdr-net
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+      - GF_INSTALL_PLUGINS=questdb-questdb-datasource
+    depends_on:
+      - questdb
+    restart: unless-stopped
+    networks:
+      - sdr-net
+
+  backend:
+    build: ./backend
+    network_mode: host
+    environment:
+      - GATEWAY_MESH_IP=${GATEWAY_MESH_IP:-127.0.0.1}
+      - ZMQ_ENDPOINT=${ZMQ_ENDPOINT:-tcp://${GATEWAY_MESH_IP}:5556}
+      - ZMQ_CMD_ENDPOINT=${ZMQ_CMD_ENDPOINT:-tcp://${GATEWAY_MESH_IP}:5555}
+      - WS_HOST=0.0.0.0
+      - WS_PORT=${WS_PORT:-8765}
+      - STATE_BROADCAST_INTERVAL_MS=${STATE_BROADCAST_INTERVAL_MS:-100}
+      - STALE_DRONE_TIMEOUT_S=${STALE_DRONE_TIMEOUT_S:-60}
+    restart: unless-stopped
+
+networks:
+  sdr-net:
+    driver: bridge
+
+volumes:
+  questdb-data:
+  grafana-data:

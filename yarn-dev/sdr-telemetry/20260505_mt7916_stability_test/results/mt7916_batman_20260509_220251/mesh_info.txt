@@ -1,0 +1,2 @@
+	type mesh point
+	channel 36 (5180 MHz), width: 80 MHz, center1: 5210 MHz

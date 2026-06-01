@@ -1,0 +1,11 @@
+Cycle,RecoveryTime_s,Success
+1,0,OK
+2,0,OK
+3,0,OK
+4,0,OK
+5,1,OK
+6,0,OK
+7,0,OK
+8,0,OK
+9,1,OK
+10,0,OK
