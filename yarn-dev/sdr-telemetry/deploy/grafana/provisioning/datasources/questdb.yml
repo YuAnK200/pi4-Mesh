@@ -1,12 +1,2 @@
 apiVersion: 1
-datasources:
-  - name: QuestDB
-    type: questdb-questdb-datasource
-    access: proxy
-    url: questdb:8812
-    user: admin
-    jsonData:
-      tlsMode: disable
-    secureJsonData:
-      password: quest
-    isDefault: true
+datasources: []

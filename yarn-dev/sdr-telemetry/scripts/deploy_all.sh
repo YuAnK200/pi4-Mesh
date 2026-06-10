@@ -11,7 +11,7 @@ SOURCE_DIR="${SOURCE_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../" && pwd)}"
 
 # ── Gateway Mesh IP (single source of truth for all ZMQ endpoints) ─────────
 # Change this one variable to point all tools at a different leader drone.
-GATEWAY_MESH_IP="${GATEWAY_MESH_IP:-10.42.0.92}"
+GATEWAY_MESH_IP="${GATEWAY_MESH_IP:-192.168.99.15}"
 export GATEWAY_MESH_IP
 
 # Machine list: hostname, ssh_ip, batman_ip, wlan_ip, wifi_interface, wifi_bandwidth
@@ -21,14 +21,18 @@ declare -a MACHINES=(
 #    "drone-05:10.101.129.5:10.0.0.5:192.168.1.5:wlan2:20"
 #    "drone-15:10.101.129.15:10.0.0.15:192.168.1.15:wlan2:20"
 #    "drone-16:10.101.129.16:10.0.0.16:192.168.1.16:wlan2:20"
-    "drone-150:10.101.129.150:10.0.0.150:192.168.1.150:wlan2:80"
-    "drone-151:10.101.129.151:10.0.0.151:192.168.1.151:wlan2:80"
-    "drone-152:10.101.129.152:10.0.0.152:192.168.1.152:wlan2:80"
-    "drone-153:10.101.129.153:10.0.0.153:192.168.1.153:wlan2:80"
-    "drone-154:10.101.129.154:10.0.0.154:192.168.1.154:wlan2:80"
-    "drone-155:10.101.129.155:10.0.0.155:192.168.1.155:wlan2:80"
-    "drone-156:10.101.129.156:10.0.0.156:192.168.1.156:wlan2:80"
-    "drone-157:10.101.129.157:10.0.0.157:192.168.1.157:wlan2:80"
+#    "drone-150:10.101.129.150:10.0.0.150:192.168.1.150:wlan2:80"
+#    "drone-151:10.101.129.151:10.0.0.151:192.168.1.151:wlan2:80"
+#    "drone-152:10.101.129.152:10.0.0.152:192.168.1.152:wlan2:80"
+#    "drone-153:10.101.129.153:10.0.0.153:192.168.1.153:wlan2:80"
+#    "drone-154:10.101.129.154:10.0.0.154:192.168.1.154:wlan2:80"
+#    "drone-155:10.101.129.155:10.0.0.155:192.168.1.155:wlan2:80"
+#    "drone-156:10.101.129.156:10.0.0.156:192.168.1.156:wlan2:80"
+#    "drone-157:10.101.129.157:10.0.0.157:192.168.1.157:wlan2:80"
+    "drone-15:10.101.129.187:192.168.99.15:192.168.99.15:wlan0:20"
+    "drone-19:10.101.129.189:192.168.99.19:192.168.99.19:wlan0:20"
+    "drone-20:10.101.129.188:192.168.99.20:192.168.99.20:wlan0:20"
+    "drone-21:10.101.129.186:192.168.99.21:192.168.99.13:wlan1:20"
 )
 
 SSH_USER="${SDR_SSH_USER:-k200}"
@@ -60,7 +64,7 @@ scp_to() {
 generate_batman_script() {
     local batman_ip="$1"
     local wlan_ip="$2"
-    local interface="${3:-wlan2}"
+    local interface="${3:-wlan0}"
     local bandwidth="${4:-20}"
     cat << EOF
 #!/bin/bash
@@ -74,9 +78,9 @@ set -e
 INTERFACE="${interface}"
 WLAN_IP="${wlan_ip}"
 WLAN_NETMASK="255.255.255.0"
-ESSID="batman-net"
-CHANNEL="149"
-FREQ="5745"
+ESSID="PiMeshNet"
+CHANNEL="48"
+FREQ="5240"
 BANDWIDTH="${bandwidth}"
 BATMAN_IFACE="bat0"
 BATMAN_IP="${batman_ip}"
@@ -138,7 +142,7 @@ fi
     sleep 1
 
     echo "Setting mesh point mode on 5GHz..."
-    if ! iw dev "\$INTERFACE" set type mp 2>/dev/null; then
+    if ! iw dev "\$INTERFACE" set type ibss 2>/dev/null; then
         echo "Error: Failed to set \$INTERFACE to Mesh Point mode"
         echo "Possible reasons:"
         echo "  - Interface is busy (wpa_supplicant still running?)"
@@ -149,21 +153,22 @@ fi
     echo "Bringing up \$INTERFACE..."
     ip link set "\$INTERFACE" up
 
-    echo "Joining mesh network..."
-    # Build mesh join command with bandwidth
-    MESH_JOIN_CMD="iw dev \$INTERFACE mesh join \$ESSID freq \$FREQ"
+    echo "Joining IBSS network..."
+    # Build IBSS join command with bandwidth (interface is in ibss/ad-hoc mode)
+    IBSS_JOIN_CMD="iw dev \$INTERFACE ibss join \$ESSID \$FREQ"
     case "\$BANDWIDTH" in
-        20)  # Default 20MHz, no extra parameter needed
+        20)  IBSS_JOIN_CMD="\$IBSS_JOIN_CMD HT20"
             ;;
-        40)  MESH_JOIN_CMD="\$MESH_JOIN_CMD HT40+"
+        40)  IBSS_JOIN_CMD="\$IBSS_JOIN_CMD HT40+"
             ;;
-        80)  MESH_JOIN_CMD="\$MESH_JOIN_CMD 80MHz"
+        80)  IBSS_JOIN_CMD="\$IBSS_JOIN_CMD 80MHz"
             ;;
-        *)   echo "Warning: Unknown bandwidth \$BANDWIDTH, using default"
+        *)   echo "Warning: Unknown bandwidth \$BANDWIDTH, using HT20 default"
+             IBSS_JOIN_CMD="\$IBSS_JOIN_CMD HT20"
             ;;
     esac
-    if ! \$MESH_JOIN_CMD 2>/dev/null; then
-        echo "Error: Failed to join mesh on \$FREQ MHz with \${BANDWIDTH}MHz bandwidth"
+    if ! \$IBSS_JOIN_CMD 2>/dev/null; then
+        echo "Error: Failed to join IBSS on \$FREQ MHz with \${BANDWIDTH}MHz bandwidth"
         exit 1
     fi
     sleep 1
@@ -200,7 +205,7 @@ EOF
 # Generate client config with unique drone_id
 generate_client_config() {
     local drone_id="${1#drone-}"
-    local wifi_iface="${2:-wlan2}"
+    local wifi_iface="${2:-wlan0}"
     cat << EOF
 {
   "kcp": {
@@ -213,7 +218,7 @@ generate_client_config() {
     "rcvwnd": 128
   },
   "client": {
-    "server_ip": "10.0.0.155",
+    "server_ip": "${GATEWAY_MESH_IP}",
     "server_port": 12345,
     "send_interval_ms": 1000,
     "mesh_interface": "bat0",
@@ -294,8 +299,8 @@ EOF
     scp_to "${SOURCE_DIR}/build_arm/bin/fake_fc_sender" "$ssh_ip" "/home/${SSH_USER}/fake_fc_sender"
     ssh_cmd "$ssh_ip" "sudo mv /home/${SSH_USER}/fake_fc_sender ${REMOTE_BIN_DIR}/ && sudo chmod +x ${REMOTE_BIN_DIR}/fake_fc_sender"
 
-    # Deploy sdr_server for gateway (drone-155)
-    if [ "$hostname" = "drone-155" ]; then
+    # Deploy sdr_server for gateway (drone-15 or drone-155)
+    if [ "$hostname" = "drone-15" ] || [ "$hostname" = "drone-155" ]; then
         log_info "Deploying sdr_server to ${hostname} (gateway)..."
         scp_to "${SOURCE_DIR}/build_arm/bin/sdr_server" "$ssh_ip" "/home/${SSH_USER}/sdr_server"
         ssh_cmd "$ssh_ip" "sudo mv /home/${SSH_USER}/sdr_server ${REMOTE_BIN_DIR}/ && sudo chmod +x ${REMOTE_BIN_DIR}/sdr_server"
@@ -338,7 +343,7 @@ EOF
 start_batman_one() {
     local hostname="$1"
     local ssh_ip="$2"
-    local wifi_iface="${3:-wlan2}"
+    local wifi_iface="${3:-wlan0}"
 
     log_info "Starting batman on ${hostname}..."
 
@@ -457,7 +462,6 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=root
-WorkingDirectory=${REMOTE_SCRIPT_DIR}
 ExecStart=/usr/local/bin/sdr_client --config /etc/sdr-telemetry/client.json
 Restart=on-failure
 RestartSec=5

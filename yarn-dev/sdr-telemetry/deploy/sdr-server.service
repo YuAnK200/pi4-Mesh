@@ -1,8 +1,7 @@
 [Unit]
 Description=SDR Telemetry Server
-After=network-online.target batman.service
-Wants=network-online.target batman.service
-Requires=batman.service
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple

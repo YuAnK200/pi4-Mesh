@@ -109,30 +109,44 @@ class WSServer:
                     continue
 
                 action = cmd.get("action")
-                if action != "cmd":
+                target = cmd.get("target", "")
+
+                if action == "set_role":
+                    role = cmd.get("role", "")
+                    if not target or not role:
+                        await ws.send(json.dumps({"error": "target and role required"}))
+                        continue
+                    msg_id = str(uuid.uuid4())
+                    gateway_msg = {
+                        "type": 2,  # CMD_REQUEST
+                        "id": msg_id,
+                        "target": target,
+                        "source": "",
+                        "payload": {
+                            "action": "set_role",
+                            "role": role,
+                        },
+                    }
+                elif action == "cmd":
+                    command = cmd.get("command", "")
+                    timeout_ms = cmd.get("timeout_ms", 30000)
+                    if not target or not command:
+                        await ws.send(json.dumps({"error": "target and command required"}))
+                        continue
+                    msg_id = str(uuid.uuid4())
+                    gateway_msg = {
+                        "type": 2,  # CMD_REQUEST
+                        "id": msg_id,
+                        "target": target,
+                        "source": "",
+                        "payload": {
+                            "command": command,
+                            "timeout_ms": timeout_ms,
+                        },
+                    }
+                else:
                     await ws.send(json.dumps({"error": f"unknown action: {action}"}))
                     continue
-
-                target = cmd.get("target", "")
-                command = cmd.get("command", "")
-                timeout_ms = cmd.get("timeout_ms", 30000)
-
-                if not target or not command:
-                    await ws.send(json.dumps({"error": "target and command required"}))
-                    continue
-
-                # Build Gateway Message format
-                msg_id = str(uuid.uuid4())
-                gateway_msg = {
-                    "type": 2,  # CMD_REQUEST
-                    "id": msg_id,
-                    "target": target,
-                    "source": "",
-                    "payload": {
-                        "command": command,
-                        "timeout_ms": timeout_ms,
-                    },
-                }
 
                 if self._cmd_callback:
                     await self._cmd_callback(gateway_msg)

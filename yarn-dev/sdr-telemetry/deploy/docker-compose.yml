@@ -45,7 +45,8 @@ services:
 
   backend:
     build: ./backend
-    network_mode: host
+    ports:
+      - "8765:8765"
     environment:
       - GATEWAY_MESH_IP=${GATEWAY_MESH_IP:-127.0.0.1}
       - ZMQ_ENDPOINT=${ZMQ_ENDPOINT:-tcp://${GATEWAY_MESH_IP}:5556}
@@ -55,6 +56,8 @@ services:
       - STATE_BROADCAST_INTERVAL_MS=${STATE_BROADCAST_INTERVAL_MS:-100}
       - STALE_DRONE_TIMEOUT_S=${STALE_DRONE_TIMEOUT_S:-60}
     restart: unless-stopped
+    networks:
+      - sdr-net
 
 networks:
   sdr-net:
